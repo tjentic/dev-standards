@@ -1,0 +1,5 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dev",
+  "description": "Review one change against the conventions its repository has adopted."
+}
