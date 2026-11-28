@@ -1,52 +1,74 @@
 ---
 name: review
-description: Review a pull request, commit range, or working change against the target repository's adopted conventions. Trace behavior across languages and return one set of actionable findings.
+description: Review a PR, commit range, commit, or working change with the current host's native reviewer and the target checkout's adopted conventions. Return one set of actionable findings within the requested scope.
 ---
 
 # Review a change
 
-Identify the target and base. For a PR, inspect the actual base and head and
-review their merge-base diff in a checkout of the candidate. For an uncommitted
-change, include the staged and working changes and relevant new files. Read
-the root and nearest applicable contributor instructions for each changed
-path. Honor the user's requested scope.
+Resolve the requested checkout, comparison and path limits. For a PR, use its
+actual base and head and freeze their merge base and head as full commit IDs.
+For an explicit two-endpoint diff, preserve both endpoints. For working changes,
+record the staged, unstaged and relevant untracked files. Read the contributor
+instructions governing the affected paths. Keep review read-only.
 
-## Find the applicable conventions
+## Run the native reviewer
 
-Use Python 3.12 or newer to run the installed skill's
-[standards resolver](scripts/review_rules.py) in the checkout under review.
-Pass the current host and the directory containing the change. Repeat for
-subtrees with different project settings. Inspect the returned convention
-files relevant to the behavior and any domain-specific tool or review guide
-they reference.
+The calling skill dispatches one native pass. Inside an existing native review
+(`codex review` or Claude's built-in `code-review`), examine the supplied
+candidate directly and return findings to the caller. The caller waits for the
+result and applies the supplemental conventions below. The native reviewer
+receives the host's ordinary project instructions. Keep its target intact. For a committed
+candidate, use a clean checkout at the frozen head. If necessary use a disposable
+detached checkout and keep the user's checkout in place. Resolve project
+selections in the actual target context. Surface any local selection or host
+inventory that cannot be verified for that candidate.
+
+- **Codex** — From the target worktree root, run the installed
+  [Codex reviewer](scripts/codex_review.py) with Python 3.12+.
+  Pass `--range <base-sha> <head-sha>`, `--commit <sha>`, `--uncommitted`
+  or `--staged`. Append `-- <paths...>` for a bounded review. The helper
+  verifies the committed checkout and invokes `codex review` with the native
+  target selector or an exact scoped prompt. It disables its own installed
+  plugin in the child process to prevent recursive dispatch.
+- **Claude Code** — Invoke the built-in `code-review` through the Skill tool.
+  Pass the frozen `<base-sha>..<head-sha>` and append ` -- <quoted paths>`
+  for a bounded review. For one commit, identify the diff it introduced.
+  Preserve a requested effort. For working changes,
+  specify only the pending staged, unstaged and relevant untracked changes
+  and the path limits, or just the index for a staged-only request. If the
+  tool cannot call the built-in, run
+  `claude -p '/code-review <same target and scope>'` from the target.
+  Omit posting and fixing flags.
+
+Check what the reviewer actually examined. If it fails, skips files, the
+candidate moves, or the runner cannot honor the requested comparison, report
+the specific gap. Continue the read-only assessment over the requested diff
+and identify any checks the parent performed.
+
+## Apply the target's conventions
+
+Use Python 3.12+ to run the installed [resolver](scripts/review_rules.py)
+with the reviewing host and a directory containing the changed paths. Repeat
+for directories with different project selections.
 
 ```sh
-python /path/to/installed/skills/review/scripts/review_rules.py --host codex --project .
+python -I /path/to/installed/skills/review/scripts/review_rules.py --host codex --project .
 ```
 
-For Claude Code pass `--host claude`. The resolver matches project plugin
-settings to the host's enabled inventory. Report any unresolved selections
-with the affected paths. Read independently adopted rules in project
-instructions, including explicit exceptions. If the project selects files
-through `.tjentic/standards.toml`, apply only the entries covering the changed
-path, using the listed files at the declared Git commits. For local Git
-sources, read a pinned file with `git show <commit>:<path>`; for an HTTPS
-source, fetch the exact commit into a temporary Git checkout and read its blob.
-If a pin or a convention is unavailable, state the gap and continue. Deduplicate
-the same rule delivered through multiple sources. A project with no additional
-standards still gets a behavior review.
+For Claude Code use `--host claude`. Apply the relevant returned `body` text
+to the changed behavior within its scope. If tool output is truncated, read
+the applicable files at their returned paths and verify their hashes.
+Supplement the native result only with the active, target-selected plugins'
+`standards/convention/*.md` bodies. Leave ordinary project instructions,
+including synchronized instructions and exceptions, in their native scope.
+The parent owns this supplemental pass. Count an identical body once in each
+applicable scope. Report unresolved selections, conflicting rules and resolver
+errors with their affected paths. An empty selection still gets the native
+review and needs no supplemental pass.
 
-## Review the behavior
-
-Trace changed values, failures and interfaces through callers and consumers,
-including across languages, configuration, tests and documentation. For
-example, if a Rust command changes its exit status, inspect how its Python
-caller interprets that status. Reproduce plausible failures using the project's
-checks or a focused example. Run a selected domain checker when relevant and
-available. Keep the assessment read-only unless the user also requests fixes.
-
-Report each distinct defect once, most consequential first. Give the changed
-file and line, the triggering input or condition, its user-visible consequence,
-and the relevant convention where one applies. Finish with the scope reviewed,
-checks actually run, and any coverage gaps. Report a clean result when the
-evidence supports it.
+For convention findings and for verifying native findings, trace the changed
+behavior through callers, including across languages. Use a focused reproduction
+or an applicable project check. Combine both sources, retaining each demonstrated
+in-scope defect once. Give the file and line, triggering condition, consequence,
+and applicable convention. Finish with the comparison and paths, native reviewer
+outcome, conventions applied, checks actually run and any coverage gaps.
