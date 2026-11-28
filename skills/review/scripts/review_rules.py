@@ -1,4 +1,4 @@
-"""Locate installed conventions selected by the target Git checkout."""
+"""Read convention bodies from active plugins selected by the target Git checkout."""
 
 import argparse
 import hashlib
@@ -11,6 +11,8 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
+type Rules = dict[str, list[dict[str, str]]]
+
 
 def selections(host: str, root: Path, cwd: Path) -> set[str]:
     enabled: dict[str, bool] = {}
@@ -19,7 +21,12 @@ def selections(host: str, root: Path, cwd: Path) -> set[str]:
             path = root / ".claude" / name
             if path.is_file():
                 entries = json.loads(path.read_text(encoding="utf-8-sig"))
-                enabled.update(entries.get("enabledPlugins", {}))
+                if not isinstance(entries, dict):
+                    raise ValueError(f"invalid Claude settings: {path}")
+                plugins = entries.get("enabledPlugins", {})
+                if not isinstance(plugins, dict):
+                    raise ValueError(f"invalid enabledPlugins in {path}")
+                enabled.update(plugins)
     else:
         directory = root
         for component in (".", *cwd.relative_to(root).parts):
@@ -27,10 +34,17 @@ def selections(host: str, root: Path, cwd: Path) -> set[str]:
             path = directory / ".codex/config.toml"
             if path.is_file():
                 entries = tomllib.loads(path.read_text(encoding="utf-8"))
-                for identity, settings in entries.get("plugins", {}).items():
+                plugins = entries.get("plugins", {})
+                if not isinstance(plugins, dict):
+                    raise ValueError(f"invalid plugins table in {path}")
+                for identity, settings in plugins.items():
+                    if not isinstance(settings, dict):
+                        raise ValueError(f"invalid settings for {identity} in {path}")
                     if "enabled" in settings:
                         enabled[identity] = settings["enabled"]
-    return {identity for identity, active in enabled.items() if active is True}
+    if not all(isinstance(value, bool) for value in enabled.values()):
+        raise ValueError(f"expected boolean plugin selections in {cwd}")
+    return {identity for identity, active in enabled.items() if active}
 
 
 def installed_root(
@@ -51,7 +65,14 @@ def installed_root(
             for p in parts
         ):
             raise ValueError("invalid installed plugin identity")
-        return codex_home.joinpath("plugins", "cache", *parts)
+        market, name, _ = parts
+        if f"{name}@{market}" != identity:
+            raise ValueError("inconsistent installed plugin identity")
+        cache = (codex_home / "plugins/cache").resolve()
+        package = cache.joinpath(*parts)
+        if package.resolve() != package:
+            raise ValueError("installed identity redirects to another package path")
+        return package
 
     matches_by_scope: dict[tuple[int, int], list[dict[str, Any]]] = {}
     for row in inventory:
@@ -60,7 +81,9 @@ def installed_root(
         scope = row.get("scope")
         if scope in ("local", "project"):
             owner = row.get("projectPath")
-            if not owner or not cwd.is_relative_to(Path(owner).resolve()):
+            if not isinstance(owner, str) or not Path(owner).is_absolute():
+                continue
+            if not cwd.is_relative_to(Path(owner).resolve()):
                 continue
             rank = (len(Path(owner).resolve().parts), int(scope == "local"))
         elif scope in ("managed", "user"):
@@ -82,22 +105,57 @@ def run(cwd: Path, program: str, *args: str) -> str:
     if not binary:
         raise ValueError(f"{program} is unavailable")
     result = subprocess.run(
-        [binary, *args],
+        [Path(binary).absolute(), *args],
         cwd=cwd,
+        stdin=subprocess.DEVNULL,
         capture_output=True,
-        text=True,
-        encoding="utf-8",
         check=True,
         timeout=45,
     )
-    return result.stdout
+    return result.stdout.decode("utf-8")
+
+
+def add_rule(rules: Rules, origin: dict[str, str], contents: bytes) -> None:
+    body = contents.decode("utf-8-sig").replace("\r\n", "\n").rstrip("\n")
+    if not body.strip() or "\0" in body:
+        raise ValueError("expected a nonempty UTF-8 convention")
+    origin["sha256"] = hashlib.sha256(contents).hexdigest()
+    sources = rules.setdefault(body, [])
+    if origin not in sources:
+        sources.append(origin)
+
+
+def installed_rules(
+    package: Path, identity: str, rules: Rules, gaps: list[str]
+) -> None:
+    directory = package / "standards/convention"
+    if directory.resolve() != directory:
+        raise ValueError("convention directory redirects outside its declared path")
+    try:
+        paths = sorted(directory.iterdir())
+    except FileNotFoundError:
+        return  # A selected plugin can ship only tools or skills.
+    for path in paths:
+        if path.suffix != ".md":
+            continue
+        try:
+            target = path.resolve(strict=True)
+            if (
+                target.parent != directory
+                or target.suffix != ".md"
+                or not target.is_file()
+            ):
+                raise ValueError("expected a file in the convention directory")
+            add_rule(rules, {"plugin": identity, "path": str(path)}, path.read_bytes())
+        except (OSError, ValueError, RuntimeError) as error:
+            gaps.append(f"{identity} {path}: {error}")
 
 
 def resolve(host: str, cwd: Path, codex_home: Path) -> dict[str, object]:
     cwd = cwd.resolve(strict=True)
     root = Path(run(cwd, "git", "rev-parse", "--show-toplevel").strip()).resolve()
     wanted = selections(host, root, cwd)
-    rules = []
+    rules: Rules = {}
     gaps = []
     if wanted:
         inventory: list[dict[str, Any]] = []
@@ -110,6 +168,8 @@ def resolve(host: str, cwd: Path, codex_home: Path) -> dict[str, object]:
             args = ["--marketplace", market] if host == "codex" else []
             try:
                 data = json.loads(run(cwd, host, "plugin", "list", "--json", *args))
+                if host == "codex" and not isinstance(data, dict):
+                    raise ValueError("unexpected Codex plugin inventory")
                 rows = data["installed"] if host == "codex" else data
                 if not isinstance(rows, list) or not all(
                     isinstance(row, dict) for row in rows
@@ -125,26 +185,16 @@ def resolve(host: str, cwd: Path, codex_home: Path) -> dict[str, object]:
                 ).resolve(strict=True)
                 if not package.is_dir():
                     raise ValueError("installed plugin directory is missing")
-                for path in sorted((package / "standards/convention").glob("*.md")):
-                    if not path.resolve().is_relative_to(package):
-                        raise ValueError(
-                            f"convention outside installed package: {path}"
-                        )
-                    rules.append(
-                        {
-                            "plugin": identity,
-                            "path": str(path),
-                            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                        }
-                    )
-            except (KeyError, OSError, ValueError) as error:
+                installed_rules(package, identity, rules, gaps)
+            except (KeyError, OSError, ValueError, RuntimeError) as error:
                 gaps.append(f"{identity}: {error}")
-    manifest = root / ".tjentic/standards.toml"
     return {
         "scope": str(cwd),
         "selected": sorted(wanted),
-        "rules": rules,
-        "standards_manifest": str(manifest) if manifest.is_file() else None,
+        "rules": [
+            {**sources[0], "body": body, "also_from": sources[1:]}
+            for body, sources in rules.items()
+        ],
         "gaps": gaps,
     }
 

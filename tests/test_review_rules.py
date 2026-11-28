@@ -4,6 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import codex_review
 import pytest
 import review_rules
 
@@ -13,6 +14,9 @@ SCRIPT = Path(review_rules.__file__)
 @pytest.mark.parametrize("host", ["codex", "claude"])
 def test_no_project_selection_needs_no_host(tmp_path: Path, host: str) -> None:
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    manifest = tmp_path / ".tjentic/standards.toml"
+    manifest.parent.mkdir()
+    manifest.write_text("unparseable external selection!", encoding="utf-8")
     check = subprocess.run(
         [sys.executable, "-I", str(SCRIPT), "--host", host],
         cwd=tmp_path,
@@ -21,7 +25,9 @@ def test_no_project_selection_needs_no_host(tmp_path: Path, host: str) -> None:
         check=True,
         timeout=10,
     )
-    assert json.loads(check.stdout)["rules"] == []
+    result = json.loads(check.stdout)
+    assert result["rules"] == []
+    assert result["gaps"] == []
 
 
 @pytest.mark.parametrize("host", ["codex", "claude"])
@@ -33,7 +39,13 @@ def test_mixed_project_excludes_global_install_and_reports_missing(
         ".codex/config.toml" if host == "codex" else ".claude/settings.json"
     )
     config.parent.mkdir(parents=True)
-    wanted = ["python@demo", "rust@demo", "missing@demo"]
+    wanted = [
+        "python@demo",
+        "rust@demo",
+        "missing@demo",
+        "disabled@demo",
+        "utility@demo",
+    ]
     text = (
         "".join(f'[plugins."{name}"]\nenabled=true\n' for name in wanted)
         if host == "codex"
@@ -41,11 +53,25 @@ def test_mixed_project_excludes_global_install_and_reports_missing(
     )
     config.write_text(text, encoding="utf-8")
     payloads = []
-    for name in ("python", "rust", "unrelated"):
+    for name in ("python", "rust", "unrelated", "disabled", "utility"):
         root = tmp_path / "plugins/cache/demo" / name / "1"
         rules = root / "standards/convention"
-        rules.mkdir(parents=True)
-        (rules / "error.md").write_bytes(name.encode("utf-8"))
+        if name != "utility":
+            rules.mkdir(parents=True)
+            (rules / "error.md").write_bytes(name.encode("utf-8"))
+            (rules / "shared.md").write_bytes(
+                b"common\r\n" if name == "rust" else b"common\n"
+            )
+        for relative in (
+            "standards/guide/example.md",
+            "standards/tool/check.md",
+            "standards/workflow/task.md",
+            "standards/instruction/adopt.md",
+            "skills/utility/SKILL.md",
+        ):
+            decoy = root / relative
+            decoy.parent.mkdir(parents=True)
+            decoy.write_text("nonconvention", encoding="utf-8")
         payloads.append(
             {
                 "id": f"{name}@demo",
@@ -53,7 +79,7 @@ def test_mixed_project_excludes_global_install_and_reports_missing(
                 "version": "1",
                 "marketplaceName": "demo",
                 "name": name,
-                "enabled": True,
+                "enabled": name != "disabled",
                 "scope": "local",
                 "projectPath": str(project),
                 "installPath": str(root),
@@ -68,12 +94,26 @@ def test_mixed_project_excludes_global_install_and_reports_missing(
     monkeypatch.setattr(review_rules, "run", inventory_in_target)
     result = review_rules.resolve(host, project, tmp_path)
     assert result["selected"] == sorted(wanted)
-    assert result["gaps"] and "missing@demo" in str(result["gaps"])
+    gaps = result["gaps"]
+    assert isinstance(gaps, list)
+    assert [gap.split(":", 1)[0] for gap in gaps] == ["disabled@demo", "missing@demo"]
     rules_out = result["rules"]
     assert isinstance(rules_out, list)
-    assert [(row["plugin"], row["sha256"]) for row in rules_out] == [
-        (f"{name}@demo", hashlib.sha256(name.encode()).hexdigest())
-        for name in ("python", "rust")
+    assert [row["body"] for row in rules_out] == ["python", "common", "rust"]
+    assert [row["plugin"] for row in rules_out] == [
+        "python@demo",
+        "python@demo",
+        "rust@demo",
+    ]
+    assert rules_out[1]["sha256"] == hashlib.sha256(b"common\n").hexdigest()
+    assert rules_out[1]["also_from"] == [
+        {
+            "plugin": "rust@demo",
+            "path": str(
+                tmp_path / "plugins/cache/demo/rust/1/standards/convention/shared.md"
+            ),
+            "sha256": hashlib.sha256(b"common\r\n").hexdigest(),
+        }
     ]
 
 
@@ -87,3 +127,141 @@ def test_subtree_disable_overrides_codex_root(tmp_path: Path) -> None:
         )
     assert review_rules.selections("codex", tmp_path, tmp_path) == {"python@demo"}
     assert review_rules.selections("codex", tmp_path, child) == set()
+
+
+def test_scope_uses_active_claude_copy_only(tmp_path: Path) -> None:
+    project = tmp_path / "project"
+    rows = [
+        {
+            "id": "stack@m",
+            "enabled": True,
+            "installPath": str(tmp_path / label),
+            "scope": scope,
+            "projectPath": str(owner),
+        }
+        for label, scope, owner in [
+            ("global", "user", tmp_path),
+            ("other", "local", tmp_path / "sibling"),
+            ("shared", "project", project),
+            ("local", "local", project),
+        ]
+    ]
+    assert (
+        review_rules.installed_root(
+            "claude", "stack@m", rows, project / "src", tmp_path
+        )
+        == tmp_path / "local"
+    )
+    rows[-1]["enabled"] = False
+    with pytest.raises(ValueError, match="disabled"):
+        review_rules.installed_root("claude", "stack@m", rows, project, tmp_path)
+
+
+def test_redirected_nonconvention_is_a_reported_gap(tmp_path: Path) -> None:
+    directory = tmp_path / "standards/convention"
+    directory.mkdir(parents=True)
+    tool = tmp_path / "standards/tool.md"
+    tool.write_text("utility body", encoding="utf-8")
+    try:
+        (directory / "alias.md").symlink_to(tool)
+    except OSError as error:
+        pytest.skip(f"file symlinks unavailable: {error}")
+    (directory / "valid.md").write_text("selected", encoding="utf-8")
+    rules: review_rules.Rules = {}
+    gaps: list[str] = []
+    review_rules.installed_rules(tmp_path, "plugin@m", rules, gaps)
+    assert list(rules) == ["selected"]
+    assert len(gaps) == 1 and "alias.md" in gaps[0]
+
+
+@pytest.mark.parametrize("host", ["codex", "claude"])
+def test_malformed_selection_fails_visibly(tmp_path: Path, host: str) -> None:
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    path = tmp_path / (
+        ".codex/config.toml" if host == "codex" else ".claude/settings.json"
+    )
+    path.parent.mkdir()
+    path.write_text("plugins = []" if host == "codex" else "[]", encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, "-I", str(SCRIPT), "--host", host],
+        cwd=tmp_path,
+        text=True,
+        capture_output=True,
+        check=False,
+        timeout=10,
+    )
+    assert result.returncode == 1
+    assert str(path) in result.stderr
+
+
+def test_native_codex_pins_and_scopes_the_candidate(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    monkeypatch.chdir(tmp_path)
+
+    def commit() -> str:
+        subprocess.run(
+            [
+                "git",
+                "-c",
+                "user.name=Fixture",
+                "-c",
+                "user.email=fixture@example.invalid",
+                "-c",
+                "commit.gpgSign=false",
+                "-c",
+                "core.hooksPath=",
+                "commit",
+                "--allow-empty",
+                "-qm",
+                "fixture",
+            ],
+            check=True,
+        )
+        return codex_review.git("rev-parse", "HEAD")
+
+    base, head = commit(), commit()
+    assert codex_review.native_target([base, head], []) == ["--base", base]
+    assert codex_review.native_target([head], []) == ["--commit", head]
+    paths = ["src/a file.py", "src/[literal].rs"]
+    (scoped,) = codex_review.native_target([base, head], paths)
+    assert all(token in scoped for token in (base, head, json.dumps(paths)))
+    with pytest.raises(ValueError, match="clean checkout"):
+        codex_review.native_target([head, base], [])
+    (tmp_path / "untracked.txt").write_text("pending", encoding="utf-8")
+    with pytest.raises(ValueError, match="clean checkout"):
+        codex_review.native_target([head], [])
+    assert codex_review.native_target([], []) == ["--uncommitted"]
+    (working,) = codex_review.native_target([], paths)
+    assert "untracked" in working and json.dumps(paths) in working
+    (staged,) = codex_review.native_target([], paths, staged=True)
+    assert "git diff --cached" in staged and json.dumps(paths) in staged
+
+
+def test_native_child_uses_installed_identity_and_returns_its_failure(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    script = (
+        tmp_path
+        / "plugins/cache/local-market/dev/1/skills/review/scripts/codex_review.py"
+    )
+    monkeypatch.setattr(codex_review, "__file__", str(script))
+    monkeypatch.setenv("CODEX_HOME", str(tmp_path))
+    monkeypatch.setattr(sys, "argv", [str(script), "--uncommitted"])
+    monkeypatch.setattr(codex_review, "git", lambda *_: "")
+
+    def native(command: list[str], *, check: bool) -> subprocess.CompletedProcess[str]:
+        assert command == [
+            "codex",
+            "-s",
+            "read-only",
+            "-c",
+            "plugins.dev@local-market.enabled=false",
+            "review",
+            "--uncommitted",
+        ]
+        return subprocess.CompletedProcess(command, 23)
+
+    monkeypatch.setattr(subprocess, "run", native)
+    assert codex_review.main() == 23
