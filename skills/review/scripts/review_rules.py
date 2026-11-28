@@ -100,10 +100,24 @@ def resolve(host: str, cwd: Path, codex_home: Path) -> dict[str, object]:
     rules = []
     gaps = []
     if wanted:
-        data = json.loads(run(cwd, host, "plugin", "list", "--json"))
-        inventory = data["installed"] if host == "codex" else data
-        if not isinstance(inventory, list):
-            raise ValueError("unexpected plugin inventory")
+        inventory: list[dict[str, Any]] = []
+        markets = (
+            sorted({key.partition("@")[2] for key in wanted})
+            if host == "codex"
+            else [""]
+        )
+        for market in markets:
+            args = ["--marketplace", market] if host == "codex" else []
+            try:
+                data = json.loads(run(cwd, host, "plugin", "list", "--json", *args))
+                rows = data["installed"] if host == "codex" else data
+                if not isinstance(rows, list) or not all(
+                    isinstance(row, dict) for row in rows
+                ):
+                    raise ValueError("unexpected plugin inventory")
+                inventory.extend(rows)
+            except (OSError, KeyError, ValueError, subprocess.SubprocessError) as error:
+                gaps.append(f"Could not read {host} inventory {market}: {error}")
         for identity in sorted(wanted):
             try:
                 package = installed_root(
