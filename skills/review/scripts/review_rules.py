@@ -1,4 +1,4 @@
-"""Read convention bodies from active plugins selected by the target Git checkout."""
+"""Read the convention skills of active plugins selected by the target Git checkout."""
 
 import argparse
 import hashlib
@@ -115,9 +115,15 @@ def run(cwd: Path, program: str, *args: str) -> str:
     return result.stdout.decode("utf-8")
 
 
+LOADER = "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py"
+
+
 def add_rule(rules: Rules, origin: dict[str, str], contents: bytes) -> None:
-    body = contents.decode("utf-8-sig").replace("\r\n", "\n").rstrip("\n")
-    if not body.strip() or "\0" in body:
+    lines = contents.decode("utf-8-sig").replace("\r\n", "\n").split("\n")
+    if lines[0] == "---" and "---" in lines[1:]:
+        lines = lines[lines.index("---", 1) + 1 :]  # A session never sees frontmatter.
+    body = "\n".join(lines).strip()
+    if not body or "\0" in body:
         raise ValueError("expected a nonempty UTF-8 convention")
     origin["sha256"] = hashlib.sha256(contents).hexdigest()
     sources = rules.setdefault(body, [])
@@ -125,27 +131,45 @@ def add_rule(rules: Rules, origin: dict[str, str], contents: bytes) -> None:
         sources.append(origin)
 
 
+def convention_skills(package: Path) -> list[str]:
+    """Name the skills the plugin's SessionStart hook sends as its conventions."""
+    try:
+        manifest = json.loads(
+            (package / "hooks/hooks.json").read_text(encoding="utf-8-sig")
+        )
+    except FileNotFoundError:
+        return []  # A selected plugin can ship only tools or skills.
+    names: list[str] = []
+    groups = manifest.get("hooks", {}).get("SessionStart", [])
+    if not isinstance(groups, list):
+        raise ValueError("invalid SessionStart hooks")
+    for group in groups:
+        for handler in group.get("hooks", []):
+            arguments = handler.get("args", [])
+            if isinstance(arguments, list) and LOADER in arguments:
+                names.extend(arguments[arguments.index(LOADER) + 1 :])
+    return names
+
+
 def installed_rules(
     package: Path, identity: str, rules: Rules, gaps: list[str]
 ) -> None:
-    directory = package / "standards/convention"
-    if directory.resolve() != directory:
-        raise ValueError("convention directory redirects outside its declared path")
-    try:
-        paths = sorted(directory.iterdir())
-    except FileNotFoundError:
-        return  # A selected plugin can ship only tools or skills.
-    for path in paths:
-        if path.suffix != ".md":
-            continue
+    directory = package / "skills"
+    for name in convention_skills(package):
+        path = directory / str(name) / "SKILL.md"
         try:
-            target = path.resolve(strict=True)
             if (
-                target.parent != directory
-                or target.suffix != ".md"
-                or not target.is_file()
+                not isinstance(name, str)
+                or Path(name).name != name
+                or name
+                in {
+                    ".",
+                    "..",
+                }
             ):
-                raise ValueError("expected a file in the convention directory")
+                raise ValueError("expected a skill name")
+            if path.resolve(strict=True) != path or not path.is_file():
+                raise ValueError("expected a skill file in its declared directory")
             add_rule(rules, {"plugin": identity, "path": str(path)}, path.read_bytes())
         except (OSError, ValueError, RuntimeError) as error:
             gaps.append(f"{identity} {path}: {error}")
@@ -186,7 +210,14 @@ def resolve(host: str, cwd: Path, codex_home: Path) -> dict[str, object]:
                 if not package.is_dir():
                     raise ValueError("installed plugin directory is missing")
                 installed_rules(package, identity, rules, gaps)
-            except (KeyError, OSError, ValueError, RuntimeError) as error:
+            except (
+                KeyError,
+                OSError,
+                ValueError,
+                RuntimeError,
+                AttributeError,
+                TypeError,
+            ) as error:
                 gaps.append(f"{identity}: {error}")
     return {
         "scope": str(cwd),

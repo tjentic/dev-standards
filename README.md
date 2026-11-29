@@ -12,32 +12,31 @@ In Claude Code invoke `/dev:review` with the PR or range. In Codex select
 
 ## Using the conventions
 
-Each file in `standards/convention/` owns one subject. A project's own
-instructions and explicit exceptions take precedence.
+Each convention lives in full in the skill that applies it and owns one
+subject. A project's own instructions and explicit exceptions take precedence.
 
-| Convention | What it covers |
+| Skill | What it covers |
 | --- | --- |
-| [Delivery](standards/convention/delivery.md) | The unit of work, defect repair, plans and reporting |
-| [Branching](standards/convention/branching.md) | Existing work, branch base and name, PR boundaries and cleanup |
-| [Commits](standards/convention/commits.md) | Commit cadence, staging, messages and pushing |
-| [Pull requests](standards/convention/pull-requests.md) | Opening, describing and landing a PR |
-| [Review findings](standards/convention/review-findings.md) | Review scope, severity and fixing findings |
-| [Verification](standards/convention/verification.md) | Local checks, CI waits, failing tests and suspected flakes |
-| [GitHub](standards/convention/github.md) | Authority, targets and safe writes on GitHub |
-| [Work items](standards/convention/work-items.md) | Tracker selection, creating and resolving items |
-| [GitHub Actions](standards/convention/github-actions.md) | Workflow security, pinning, required checks and publishing |
+| [`dev:delivery`](skills/delivery/SKILL.md) | The unit of work, defect repair, plans and reporting |
+| [`dev:branching`](skills/branching/SKILL.md) | Existing work, branch base and name, PR boundaries and cleanup |
+| [`dev:commits`](skills/commits/SKILL.md) | Commit cadence, staging, messages and pushing |
+| [`dev:pull-requests`](skills/pull-requests/SKILL.md) | Opening, describing and landing a PR |
+| [`dev:review-findings`](skills/review-findings/SKILL.md) | Review scope, severity and fixing findings |
+| [`dev:verification`](skills/verification/SKILL.md) | Local checks, CI waits, failing tests and suspected flakes |
+| [`dev:github`](skills/github/SKILL.md) | Authority, targets and safe writes on GitHub |
+| [`dev:work-items`](skills/work-items/SKILL.md) | Tracker selection, creating and resolving items |
+| [`dev:github-actions`](skills/github-actions/SKILL.md) | Workflow security, pinning, required checks and publishing |
 
 Enable the `dev` plugin for a project to load these conventions on startup and
-resume. The bundled `SessionStart` hooks read the Markdown from the installed
+resume. The bundled `SessionStart` hooks read the convention skills from the installed
 package using the packaged launcher and Python 3 on PATH, in groups that fit the
 native hook output limit. On Windows, Codex also uses the `pythonw` executable
 supplied with Python. Review the plugin hooks in Codex when prompted or through
-`/hooks`. Use `dev:conventions` as the entry point when applying them.
-[Agent entry point](skills/conventions/SKILL.md)
+`/hooks`.
 
 ## Contributing
 
-Follow the [adoption instruction](standards/instruction/adopting-conventions.md)
+Follow the [adoption instruction](skills/adopting-conventions/SKILL.md)
 when proposing a shared rule.
 
 Edit the shared command registrations in `hooks/hooks.json`. The generated Codex

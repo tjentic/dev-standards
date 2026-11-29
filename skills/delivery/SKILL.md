@@ -1,3 +1,8 @@
+---
+name: delivery
+description: Use when starting, scoping or reporting a piece of requested work, repairing a defect, or deciding whether the requested outcome is finished.
+---
+
 # Delivery
 
 Owns the unit of work, the path from a request to its finished outcome, and defect repair.
@@ -32,4 +37,15 @@ Owns the unit of work, the path from a request to its finished outcome, and defe
 Request: rename old-launch to launch across the CLI and its installers.
 PR 1 merges the CLI rename; the installers still call old-launch.
 Report: not complete. The installers remain; continue with them.
+```
+
+## Check
+
+Before starting or resuming work, check for existing work and choose the branch base, name and checkout as [branching](../branching/SKILL.md) describes.
+
+```text
+Task: fix the CSV export bug and open a PR.
+Delivery: reproduce, repair the cause, add a failing-then-passing test.
+Branching: search for an existing PR, then branch fix/csv-quoting from origin/main.
+Commits and pull requests: commit the fix and test, push once, open the PR with why, what and verification.
 ```

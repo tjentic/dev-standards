@@ -59,7 +59,8 @@ For Claude Code use `--host claude`. Apply the relevant returned `body` text
 to the changed behavior within its scope. If tool output is truncated, read
 the applicable files at their returned paths and verify their hashes.
 Supplement the native result only with the active, target-selected plugins'
-`standards/convention/*.md` bodies. Leave ordinary project instructions,
+convention skills: the skills each plugin's `SessionStart` hook names, without
+their frontmatter. Leave ordinary project instructions,
 including synchronized instructions and exceptions, in their native scope.
 The parent owns this supplemental pass. Count an identical body once in each
 applicable scope. Report unresolved selections, conflicting rules and resolver
@@ -70,6 +71,6 @@ For convention findings and for verifying native findings, trace the changed
 behavior through callers, including across languages. Use a focused reproduction
 or an applicable project check. Combine both sources, retaining each demonstrated
 in-scope defect once. Report and rate each finding as the
-[review findings convention](../../standards/convention/review-findings.md)
+[review findings convention](../review-findings/SKILL.md)
 requires. Finish with the comparison and paths, native reviewer
 outcome, conventions applied, checks actually run and any coverage gaps.

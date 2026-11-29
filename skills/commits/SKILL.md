@@ -1,3 +1,8 @@
+---
+name: commits
+description: Use when staging, committing or pushing, for commit cadence, what to stage, message style and when to push.
+---
+
 # Commits
 
 Owns commit cadence, staging, messages, and when and how to push.
@@ -31,3 +36,7 @@ git commit -m "Quote CSV fields that contain commas" -m "Titles with commas spli
 git push -u origin feature/csv-export
 test "$(git rev-parse origin/feature/csv-export)" = "$(git rev-parse HEAD)"
 ```
+
+## Check
+
+When a chunk of work passes its checks, commit and push it as described.

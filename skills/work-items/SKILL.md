@@ -1,3 +1,8 @@
+---
+name: work-items
+description: Use when choosing a tracker, creating, linking or resolving a work item, or recording a problem noticed during other work.
+---
+
 # Work items
 
 Owns which tracker records work, creating and linking items, and problems noticed during other work.
@@ -30,3 +35,7 @@ Working on CSV export, you notice the terminal crashes on close.
 Tell the user, record a bug through the project's tracker, and continue the export.
 If the export's own test fails because of a shared CSV helper, fix that helper within the export work.
 ```
+
+## Check
+
+For tracker items and problems noticed during other work, use the project's tracker.
