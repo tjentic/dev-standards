@@ -1,7 +1,9 @@
-# Install dev:review
+# Install the dev plugin
 
-Register the repository's marketplace and install the `dev` plugin in your
-reviewing host. The bundled standards resolver uses Python 3.12 or newer.
+Register the repository's marketplace and install the `dev` plugin in the
+host you use. The plugin loads the development conventions at session start
+and provides `dev:review`. The startup hooks need Python 3 on PATH, and the
+bundled standards resolver uses Python 3.12 or newer.
 
 **Claude Code**
 
@@ -19,8 +21,9 @@ codex plugin add dev@tjentic-dev
 
 Codex enables the install for your user. For project-only use, disable
 `[plugins."dev@tjentic-dev"]` in your user config and set `enabled = true`
-under that table in the trusted project's `.codex/config.toml`. Start a fresh
-session in the checkout to review.
+under that table in the trusted project's `.codex/config.toml`. Review the
+plugin hooks when prompted or through `/hooks`, then start a fresh session in
+the checkout.
 
 ## Contributing to this repository
 
