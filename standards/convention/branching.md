@@ -19,6 +19,11 @@ Owns finding existing work, the branch base and name, PR boundaries, and checkou
 - Every PR builds, keeps exposed behavior working and includes its tests. Never split a cutover into broken
   intermediate states. The project or the user decides how many PRs deliver an outcome. Source: TJ Agents
   branching policy.
+- Create every worktree at `<repository root>/.worktrees/<name>`, inside the clone, and list `/.worktrees/`
+  in the clone's `.git/info/exclude`. Never place one beside the clone (`<repo>.worktrees/`) or where a tool
+  defaults, such as `.claude/worktrees/`. Why: each repository's worktrees stay with it, in one place a person
+  or tool can list and clean, instead of filling the projects folder. Source: TJ Agents open-worktree
+  operation; Tommy, 2026-11-29.
 - Reuse a checkout only after its work is preserved and no writer, build or session is using it; check its
   branch and status before switching. Never copy or link untracked agent guidance into a worktree. Why:
   stale copies shadow plugin skills, and a deletion through a link reaches the main checkout. Source: TJ
@@ -33,5 +38,5 @@ git fetch origin --prune --quiet
 default=$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)
 gh pr list --state open --author @me --search export --json number,headRefName,title
 git branch -r --no-merged "origin/$default" --list '*export*'
-git switch -c feature/csv-export "origin/$default"   # only when neither search found the work
+git worktree add -b feature/csv-export .worktrees/csv-export "origin/$default"   # only when neither search found the work
 ```
