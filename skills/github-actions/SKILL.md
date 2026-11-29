@@ -1,3 +1,8 @@
+---
+name: github-actions
+description: Use when writing or reviewing a GitHub Actions workflow or action under .github/, for permissions, pinning, required checks, job reliability and publishing.
+---
+
 # GitHub Actions
 
 Owns workflow security, action pinning, required checks, job reliability and publishing.
@@ -52,3 +57,7 @@ jobs:
           HEAD_REF: ${{ github.head_ref }}
         run: ./check "$HEAD_REF"
 ```
+
+## Check
+
+For a workflow under `.github/`, check permissions, pins, required checks and publishing.

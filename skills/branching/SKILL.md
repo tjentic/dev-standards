@@ -1,3 +1,8 @@
+---
+name: branching
+description: Use before creating, reusing or updating a branch or worktree, to find existing work, choose the base and name, draw PR boundaries and clean up afterwards.
+---
+
 # Branching
 
 Owns finding existing work, the branch base and name, PR boundaries, and checkout reuse and cleanup.

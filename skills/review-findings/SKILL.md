@@ -1,3 +1,8 @@
+---
+name: review-findings
+description: Use when scoping a review, rating or reporting findings, or fixing findings and getting the change reviewed again.
+---
+
 # Review findings
 
 Owns the scope of a review, finding severity, and how findings are fixed and reviewed again. The `dev:review`
@@ -31,3 +36,7 @@ Review 3f1c2a9..8e04d17: HIGH src/export.py:41, a title containing a comma split
 Fix: write rows through csv.writer; test_export_quotes_commas fails before, passes after.
 Next review: 8e04d17..c91b5e2 only.
 ```
+
+## Check
+
+For review findings, use the shared severity and fix them on the reviewed branch. Run the review itself with `dev:review`.

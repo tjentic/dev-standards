@@ -1,3 +1,8 @@
+---
+name: verification
+description: Use before pushing, while waiting on CI, or after a red run, to choose which checks run locally and which in CI and to handle failing tests and suspected flakes.
+---
+
 # Verification
 
 Owns which checks run locally and which in CI, waiting on CI, and handling a red run.
@@ -35,3 +40,7 @@ Owns which checks run locally and which in CI, waiting on CI, and handling a red
 ```sh
 gh api "repos/{owner}/{repo}/actions/runs/<run-id>/jobs" --jq '[.jobs[] | .conclusion] | join(",")'
 ```
+
+## Check
+
+Before pushing, while waiting on CI or after a red run, choose which checks run where.

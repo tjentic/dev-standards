@@ -11,6 +11,36 @@ import review_rules
 SCRIPT = Path(review_rules.__file__)
 
 
+def write_skill(root: Path, name: str, body: bytes, newline: bytes = b"\n") -> bytes:
+    """Write a convention skill and return the file's bytes."""
+    contents = newline.join(
+        (
+            b"---",
+            b"name: " + name.encode("utf-8"),
+            b"description: Use for " + name.encode("utf-8") + b".",
+            b"---",
+            b"",
+            body,
+        )
+    )
+    path = root / "skills" / name / "SKILL.md"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(contents)
+    return contents
+
+
+def write_startup_hook(root: Path, *names: str) -> None:
+    """Register the plugin-tools loader for the named skills."""
+    handler = {
+        "type": "command",
+        "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/tj_hook",
+        "args": ["--", "python", "-I", review_rules.LOADER, *names],
+    }
+    manifest = {"hooks": {"SessionStart": [{"hooks": [handler]}]}}
+    (root / "hooks").mkdir(parents=True)
+    (root / "hooks/hooks.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+
 @pytest.mark.parametrize("host", ["codex", "claude"])
 def test_no_project_selection_needs_no_host(tmp_path: Path, host: str) -> None:
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
@@ -53,20 +83,18 @@ def test_mixed_project_excludes_global_install_and_reports_missing(
     )
     config.write_text(text, encoding="utf-8")
     payloads = []
+    shared = {}
     for name in ("python", "rust", "unrelated", "disabled", "utility"):
         root = tmp_path / "plugins/cache/demo" / name / "1"
-        rules = root / "standards/convention"
         if name != "utility":
-            rules.mkdir(parents=True)
-            (rules / "error.md").write_bytes(name.encode("utf-8"))
-            (rules / "shared.md").write_bytes(
-                b"common\r\n" if name == "rust" else b"common\n"
-            )
+            write_skill(root, "error", name.encode("utf-8"))
+            newline = b"\r\n" if name == "rust" else b"\n"
+            shared[name] = write_skill(root, "shared", b"common" + newline, newline)
+            write_startup_hook(root, "error", "shared")
         for relative in (
+            "standards/convention/legacy.md",
             "standards/guide/example.md",
             "standards/tool/check.md",
-            "standards/workflow/task.md",
-            "standards/instruction/adopt.md",
             "skills/utility/SKILL.md",
         ):
             decoy = root / relative
@@ -105,14 +133,12 @@ def test_mixed_project_excludes_global_install_and_reports_missing(
         "python@demo",
         "rust@demo",
     ]
-    assert rules_out[1]["sha256"] == hashlib.sha256(b"common\n").hexdigest()
+    assert rules_out[1]["sha256"] == hashlib.sha256(shared["python"]).hexdigest()
     assert rules_out[1]["also_from"] == [
         {
             "plugin": "rust@demo",
-            "path": str(
-                tmp_path / "plugins/cache/demo/rust/1/standards/convention/shared.md"
-            ),
-            "sha256": hashlib.sha256(b"common\r\n").hexdigest(),
+            "path": str(tmp_path / "plugins/cache/demo/rust/1/skills/shared/SKILL.md"),
+            "sha256": hashlib.sha256(shared["rust"]).hexdigest(),
         }
     ]
 
@@ -158,20 +184,25 @@ def test_scope_uses_active_claude_copy_only(tmp_path: Path) -> None:
 
 
 def test_redirected_nonconvention_is_a_reported_gap(tmp_path: Path) -> None:
-    directory = tmp_path / "standards/convention"
-    directory.mkdir(parents=True)
     tool = tmp_path / "standards/tool.md"
+    tool.parent.mkdir()
     tool.write_text("utility body", encoding="utf-8")
+    alias = tmp_path / "skills/alias/SKILL.md"
+    alias.parent.mkdir(parents=True)
     try:
-        (directory / "alias.md").symlink_to(tool)
+        alias.symlink_to(tool)
     except OSError as error:
         pytest.skip(f"file symlinks unavailable: {error}")
-    (directory / "valid.md").write_text("selected", encoding="utf-8")
+    write_skill(tmp_path, "valid", b"selected")
+    write_startup_hook(tmp_path, "alias", "valid", "../escape")
     rules: review_rules.Rules = {}
     gaps: list[str] = []
     review_rules.installed_rules(tmp_path, "plugin@m", rules, gaps)
     assert list(rules) == ["selected"]
-    assert len(gaps) == 1 and "alias.md" in gaps[0]
+    assert [gap.rsplit(": ", 1)[1] for gap in gaps] == [
+        "expected a skill file in its declared directory",
+        "expected a skill name",
+    ]
 
 
 @pytest.mark.parametrize("host", ["codex", "claude"])
