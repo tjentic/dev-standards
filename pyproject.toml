@@ -36,7 +36,7 @@ raises-require-match-for = ["*"]
 strict = true
 warn_unreachable = true
 enable_error_code = ["ignore-without-code", "exhaustive-match"]
-files = ["skills", "tests"]
+files = ["skills", "tests", "hooks", ".codex-plugin/windows_command.py"]
 
 [tool.pytest]
 strict = true

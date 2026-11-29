@@ -69,6 +69,7 @@ review and needs no supplemental pass.
 For convention findings and for verifying native findings, trace the changed
 behavior through callers, including across languages. Use a focused reproduction
 or an applicable project check. Combine both sources, retaining each demonstrated
-in-scope defect once. Give the file and line, triggering condition, consequence,
-and applicable convention. Finish with the comparison and paths, native reviewer
+in-scope defect once. Report and rate each finding as the
+[review findings convention](../../standards/convention/review-findings.md)
+requires. Finish with the comparison and paths, native reviewer
 outcome, conventions applied, checks actually run and any coverage gaps.

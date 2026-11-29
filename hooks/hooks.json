@@ -1,0 +1,49 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/tj_hook",
+            "args": [
+              "--",
+              "python",
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py",
+              "delivery",
+              "branching",
+              "commits"
+            ]
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/tj_hook",
+            "args": [
+              "--",
+              "python",
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py",
+              "pull-requests",
+              "review-findings",
+              "verification"
+            ]
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/tj_hook",
+            "args": [
+              "--",
+              "python",
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py",
+              "github",
+              "work-items",
+              "github-actions"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
