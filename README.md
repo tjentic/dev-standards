@@ -23,9 +23,11 @@ subject. A project's own instructions and explicit exceptions take precedence.
 | [`dev:pull-requests`](plugins/dev/skills/conventions/pull-requests/SKILL.md) | Opening, describing and landing a PR |
 | [`dev:review-findings`](plugins/dev/skills/conventions/review-findings/SKILL.md) | Review scope, severity and fixing findings |
 | [`dev:verification`](plugins/dev/skills/conventions/verification/SKILL.md) | Local checks, CI waits, failing tests and suspected flakes |
-| [`dev:github`](plugins/dev/skills/conventions/github/SKILL.md) | Authority, targets and safe writes on GitHub |
 | [`dev:work-items`](plugins/dev/skills/conventions/work-items/SKILL.md) | Tracker selection, creating and resolving items |
-| [`dev:github-actions`](plugins/dev/skills/conventions/github-actions/SKILL.md) | Workflow security, pinning, required checks and publishing |
+
+GitHub conventions live in [github-standards](https://github.com/tjentic/github-standards):
+the `github` plugin for `gh`, issues, reviews and comments, and the `github-actions` plugin
+for workflows. Select them beside `dev`.
 
 Enable the `dev` plugin for a project to make these conventions available to
 the agent. Both clients list each convention by its description, and
