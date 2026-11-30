@@ -8,7 +8,8 @@ returns one set of findings.
 
 In Claude Code invoke `/dev:review` with the PR or range. In Codex select
 `dev:review` from the skill picker and give it the same target.
-[Install the plugin](docs/install/README.md) · [Review procedure](plugins/dev/skills/tasks/review/SKILL.md)
+Use `dev:write-design` to write and review a design before substantive work, and `dev:respond-comments` to answer reviewers on your own pull request.
+[Install the plugin](docs/install/README.md) · [Review procedure](plugins/dev/skills/tasks/review/SKILL.md) · [Design procedure](plugins/dev/skills/tasks/write-design/SKILL.md)
 
 ## Using the conventions
 
@@ -18,12 +19,15 @@ subject. A project's own instructions and explicit exceptions take precedence.
 | Skill | What it covers |
 | --- | --- |
 | [`dev:delivery`](plugins/dev/skills/conventions/delivery/SKILL.md) | The unit of work, defect repair, plans and reporting |
-| [`dev:branching`](plugins/dev/skills/conventions/branching/SKILL.md) | Existing work, branch base and name, PR boundaries and cleanup |
+| [`dev:branching`](plugins/dev/skills/conventions/branching/SKILL.md) | Existing work, branch base and name, and cleanup |
 | [`dev:commits`](plugins/dev/skills/conventions/commits/SKILL.md) | Commit cadence, staging, messages and pushing |
-| [`dev:pull-requests`](plugins/dev/skills/conventions/pull-requests/SKILL.md) | Opening, describing and landing a PR |
+| [`dev:pull-requests`](plugins/dev/skills/conventions/pull-requests/SKILL.md) | Opening, scoping, describing and landing a PR, and what one PR contains |
 | [`dev:review-findings`](plugins/dev/skills/conventions/review-findings/SKILL.md) | Review scope, severity and fixing findings |
 | [`dev:verification`](plugins/dev/skills/conventions/verification/SKILL.md) | Local checks, CI waits, failing tests and suspected flakes |
 | [`dev:work-items`](plugins/dev/skills/conventions/work-items/SKILL.md) | Tracker selection, creating and resolving items |
+| [`dev:design`](plugins/dev/skills/conventions/design/SKILL.md) | Which work needs an approved design before code, what a design contains and when it is agreed |
+| [`dev:comments`](plugins/dev/skills/conventions/comments/SKILL.md) | When a code comment earns its place, and how a TODO is written |
+| [`dev:logging`](plugins/dev/skills/conventions/logging/SKILL.md) | What is logged, and where routine detail goes instead |
 
 GitHub conventions live in [github-standards](https://github.com/tjentic/github-standards):
 the `github` plugin for `gh`, issues, reviews and comments, and the `github-actions` plugin
@@ -38,8 +42,8 @@ the agent. Both clients list each convention by its description, and
 This repository follows the
 [publisher layout](https://github.com/tjentic/plugin-template#how-a-publisher-is-laid-out).
 The `dev` plugin lives at `plugins/dev/`. Its rule sets are in
-`skills/conventions/` and its procedures, `review` and `adopting-conventions`,
-are in `skills/tasks/`. Both plugin manifests list both folders.
+`skills/conventions/` and its procedures, `review`, `write-design`,
+`respond-comments` and `adopting-conventions`, are in `skills/tasks/`. Both plugin manifests list both folders.
 `scripts/conventions.py` finds the conventions of each plugin a project selected,
 for `dev:review`.
 

@@ -1,11 +1,11 @@
 ---
 name: branching
-description: Use before creating, reusing or updating a branch or worktree, to find existing work, choose the base and name, draw PR boundaries and clean up afterwards.
+description: Use before creating, reusing or updating a branch or worktree, to find existing work, choose the base and name and clean up afterwards.
 ---
 
 # Branching
 
-Owns finding existing work, the branch base and name, PR boundaries, and checkout reuse and cleanup.
+Owns finding existing work, the branch base and name, and checkout reuse and cleanup.
 
 ## Agreed
 
@@ -21,9 +21,6 @@ Owns finding existing work, the branch base and name, PR boundaries, and checkou
   `feature/`, `fix/`, `refactor/`, `docs/` and `chore/`. Never create a second casing of an existing
   branch. Why: on a case-insensitive filesystem a remote holding `feature/x` and `Feature/x` breaks fetch
   with `cannot lock ref`. Source: TJ Agents branching policy.
-- Every PR builds, keeps exposed behavior working and includes its tests. Never split a cutover into broken
-  intermediate states. The project or the user decides how many PRs deliver an outcome. Source: TJ Agents
-  branching policy.
 - Create every worktree at `<repository root>/.worktrees/<name>`, inside the clone, and list `/.worktrees/`
   in the clone's `.git/info/exclude`. Never place one beside the clone (`<repo>.worktrees/`) or where a tool
   defaults, such as `.claude/worktrees/`. Why: each repository's worktrees stay with it, in one place a person
