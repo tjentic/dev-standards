@@ -5,10 +5,10 @@ import sys
 from pathlib import Path
 
 import codex_review
+import conventions
 import pytest
-import review_rules
 
-SCRIPT = Path(review_rules.__file__)
+SCRIPT = Path(conventions.__file__)
 
 
 def write_skill(root: Path, name: str, body: bytes, newline: bytes = b"\n") -> bytes:
@@ -23,22 +23,10 @@ def write_skill(root: Path, name: str, body: bytes, newline: bytes = b"\n") -> b
             body,
         )
     )
-    path = root / "skills" / name / "SKILL.md"
+    path = root / "skills/conventions" / name / "SKILL.md"
     path.parent.mkdir(parents=True)
     path.write_bytes(contents)
     return contents
-
-
-def write_startup_hook(root: Path, *names: str) -> None:
-    """Register the plugin-tools loader for the named skills."""
-    handler = {
-        "type": "command",
-        "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/tj_hook",
-        "args": ["--", "python", "-I", review_rules.LOADER, *names],
-    }
-    manifest = {"hooks": {"SessionStart": [{"hooks": [handler]}]}}
-    (root / "hooks").mkdir(parents=True)
-    (root / "hooks/hooks.json").write_text(json.dumps(manifest), encoding="utf-8")
 
 
 @pytest.mark.parametrize("host", ["codex", "claude"])
@@ -90,12 +78,11 @@ def test_mixed_project_excludes_global_install_and_reports_missing(
             write_skill(root, "error", name.encode("utf-8"))
             newline = b"\r\n" if name == "rust" else b"\n"
             shared[name] = write_skill(root, "shared", b"common" + newline, newline)
-            write_startup_hook(root, "error", "shared")
         for relative in (
             "standards/convention/legacy.md",
             "standards/guide/example.md",
             "standards/tool/check.md",
-            "skills/utility/SKILL.md",
+            "skills/tasks/utility/SKILL.md",
         ):
             decoy = root / relative
             decoy.parent.mkdir(parents=True)
@@ -119,8 +106,8 @@ def test_mixed_project_excludes_global_install_and_reports_missing(
         assert cwd == project
         return str(project) if program == "git" else json.dumps(inventory)
 
-    monkeypatch.setattr(review_rules, "run", inventory_in_target)
-    result = review_rules.resolve(host, project, tmp_path)
+    monkeypatch.setattr(conventions, "run", inventory_in_target)
+    result = conventions.resolve(host, project, tmp_path)
     assert result["selected"] == sorted(wanted)
     gaps = result["gaps"]
     assert isinstance(gaps, list)
@@ -137,7 +124,10 @@ def test_mixed_project_excludes_global_install_and_reports_missing(
     assert rules_out[1]["also_from"] == [
         {
             "plugin": "rust@demo",
-            "path": str(tmp_path / "plugins/cache/demo/rust/1/skills/shared/SKILL.md"),
+            "path": str(
+                tmp_path
+                / "plugins/cache/demo/rust/1/skills/conventions/shared/SKILL.md"
+            ),
             "sha256": hashlib.sha256(shared["rust"]).hexdigest(),
         }
     ]
@@ -151,8 +141,8 @@ def test_subtree_disable_overrides_codex_root(tmp_path: Path) -> None:
         path.write_text(
             f'[plugins."python@demo"]\nenabled = {active}\n', encoding="utf-8"
         )
-    assert review_rules.selections("codex", tmp_path, tmp_path) == {"python@demo"}
-    assert review_rules.selections("codex", tmp_path, child) == set()
+    assert conventions.selections("codex", tmp_path, tmp_path) == {"python@demo"}
+    assert conventions.selections("codex", tmp_path, child) == set()
 
 
 def test_scope_uses_active_claude_copy_only(tmp_path: Path) -> None:
@@ -173,35 +163,31 @@ def test_scope_uses_active_claude_copy_only(tmp_path: Path) -> None:
         ]
     ]
     assert (
-        review_rules.installed_root(
-            "claude", "stack@m", rows, project / "src", tmp_path
-        )
+        conventions.installed_root("claude", "stack@m", rows, project / "src", tmp_path)
         == tmp_path / "local"
     )
     rows[-1]["enabled"] = False
     with pytest.raises(ValueError, match="disabled"):
-        review_rules.installed_root("claude", "stack@m", rows, project, tmp_path)
+        conventions.installed_root("claude", "stack@m", rows, project, tmp_path)
 
 
 def test_redirected_nonconvention_is_a_reported_gap(tmp_path: Path) -> None:
     tool = tmp_path / "standards/tool.md"
     tool.parent.mkdir()
     tool.write_text("utility body", encoding="utf-8")
-    alias = tmp_path / "skills/alias/SKILL.md"
+    alias = tmp_path / "skills/conventions/alias/SKILL.md"
     alias.parent.mkdir(parents=True)
     try:
         alias.symlink_to(tool)
     except OSError as error:
         pytest.skip(f"file symlinks unavailable: {error}")
     write_skill(tmp_path, "valid", b"selected")
-    write_startup_hook(tmp_path, "alias", "valid", "../escape")
-    rules: review_rules.Rules = {}
+    rules: conventions.Rules = {}
     gaps: list[str] = []
-    review_rules.installed_rules(tmp_path, "plugin@m", rules, gaps)
+    conventions.installed_rules(tmp_path, "plugin@m", rules, gaps)
     assert list(rules) == ["selected"]
     assert [gap.rsplit(": ", 1)[1] for gap in gaps] == [
         "expected a skill file in its declared directory",
-        "expected a skill name",
     ]
 
 
@@ -275,7 +261,7 @@ def test_native_child_uses_installed_identity_and_returns_its_failure(
 ) -> None:
     script = (
         tmp_path
-        / "plugins/cache/local-market/dev/1/skills/review/scripts/codex_review.py"
+        / "plugins/cache/local-market/dev/1/skills/tasks/review/scripts/codex_review.py"
     )
     monkeypatch.setattr(codex_review, "__file__", str(script))
     monkeypatch.setenv("CODEX_HOME", str(tmp_path))

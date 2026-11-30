@@ -36,11 +36,11 @@ raises-require-match-for = ["*"]
 strict = true
 warn_unreachable = true
 enable_error_code = ["ignore-without-code", "exhaustive-match"]
-files = ["skills", "tests", "hooks", ".codex-plugin/windows_command.py"]
+files = ["plugins", "tests"]
 
 [tool.pytest]
 strict = true
 testpaths = ["tests"]
-pythonpath = ["skills/review/scripts"]
+pythonpath = ["plugins/dev/scripts", "plugins/dev/skills/tasks/review/scripts"]
 addopts = ["--import-mode=importlib", "--disable-socket", "-ra"]
 filterwarnings = ["error"]

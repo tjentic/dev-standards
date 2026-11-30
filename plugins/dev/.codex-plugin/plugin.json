@@ -3,6 +3,6 @@
     "name": "Tommy Seery"
   },
   "description": "Apply the selected development workflow conventions and review one change against the conventions its repository has adopted.",
-  "hooks": "./.codex-plugin/hooks.json",
-  "name": "dev"
+  "name": "dev",
+  "skills": ["./skills/conventions/", "./skills/tasks/"]
 }
