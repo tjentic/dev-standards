@@ -16,9 +16,9 @@ with its rationale and source in the convention skill that owns the subject, and
 update superseded guidance. Keep undecided topics in the proposal until a rule
 has been agreed.
 
-Each convention skill loads at session start. Keep every `SessionStart` group in
-`hooks/hooks.json` under the 10,000-character hook output limit and regenerate
-the bundle as the README describes.
+Write each convention in full in its own skill at `skills/conventions/<name>/SKILL.md`,
+opening with `Owns …`. The review and the clients read that folder, so no other
+list needs updating.
 
 ## Check
 

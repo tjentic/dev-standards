@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: tjentic/plugin-template@0df6830bf02871f9955b5a1887620ceb4a84824d
+      - uses: tjentic/plugin-template@ed94151906bfeb98a80dbb0bf951648f3c3800f2
   checks:
     strategy:
       matrix:
@@ -19,20 +19,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: tjentic/plugin-tools@e248e0820dc8ef6945c193aad40cb40855051210
       - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884
       - run: uv sync --locked
       - run: uv run --locked ruff format --check
       - run: uv run --locked ruff check
       - run: uv run --locked mypy
       - run: uv run --locked pytest
-  native-windows:
-    runs-on: windows-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: tjentic/plugin-tools/native-windows@e248e0820dc8ef6945c193aad40cb40855051210
-        with:
-          plugin: ${{ github.workspace }}

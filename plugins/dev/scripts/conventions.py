@@ -115,9 +115,6 @@ def run(cwd: Path, program: str, *args: str) -> str:
     return result.stdout.decode("utf-8")
 
 
-LOADER = "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py"
-
-
 def add_rule(rules: Rules, origin: dict[str, str], contents: bytes) -> None:
     lines = contents.decode("utf-8-sig").replace("\r\n", "\n").split("\n")
     if lines[0] == "---" and "---" in lines[1:]:
@@ -131,43 +128,13 @@ def add_rule(rules: Rules, origin: dict[str, str], contents: bytes) -> None:
         sources.append(origin)
 
 
-def convention_skills(package: Path) -> list[str]:
-    """Name the skills the plugin's SessionStart hook sends as its conventions."""
-    try:
-        manifest = json.loads(
-            (package / "hooks/hooks.json").read_text(encoding="utf-8-sig")
-        )
-    except FileNotFoundError:
-        return []  # A selected plugin can ship only tools or skills.
-    names: list[str] = []
-    groups = manifest.get("hooks", {}).get("SessionStart", [])
-    if not isinstance(groups, list):
-        raise ValueError("invalid SessionStart hooks")
-    for group in groups:
-        for handler in group.get("hooks", []):
-            arguments = handler.get("args", [])
-            if isinstance(arguments, list) and LOADER in arguments:
-                names.extend(arguments[arguments.index(LOADER) + 1 :])
-    return names
-
-
 def installed_rules(
     package: Path, identity: str, rules: Rules, gaps: list[str]
 ) -> None:
-    directory = package / "skills"
-    for name in convention_skills(package):
-        path = directory / str(name) / "SKILL.md"
+    """Read every `skills/conventions/<name>/SKILL.md` of an installed plugin."""
+    directory = package / "skills/conventions"
+    for path in sorted(directory.glob("*/SKILL.md")):
         try:
-            if (
-                not isinstance(name, str)
-                or Path(name).name != name
-                or name
-                in {
-                    ".",
-                    "..",
-                }
-            ):
-                raise ValueError("expected a skill name")
             if path.resolve(strict=True) != path or not path.is_file():
                 raise ValueError("expected a skill file in its declared directory")
             add_rule(rules, {"plugin": identity, "path": str(path)}, path.read_bytes())

@@ -2,5 +2,6 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dev",
   "description": "Apply the selected development workflow conventions and review one change against the conventions its repository has adopted.",
-  "author": { "name": "Tommy Seery" }
+  "author": { "name": "Tommy Seery" },
+  "skills": ["./skills/conventions/", "./skills/tasks/"]
 }

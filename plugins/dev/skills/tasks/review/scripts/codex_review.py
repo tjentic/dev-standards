@@ -77,7 +77,7 @@ def main() -> int:
             raise ValueError("run from the target worktree root")
         target = native_target(commits, args.paths, staged=args.staged)
         command = ["codex", "-s", "read-only"]
-        package = Path(__file__).resolve().parents[3]
+        package = Path(__file__).resolve().parents[4]
         home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
         if package.parent.parent.parent == (home / "plugins/cache").resolve():
             identity = f"{package.parent.name}@{package.parents[1].name}"
