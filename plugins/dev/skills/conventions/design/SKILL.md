@@ -1,0 +1,51 @@
+---
+name: design
+description: Use when deciding whether a change needs an approved written design before code, or when checking what a design page contains, where it lives and when it counts as agreed.
+---
+
+# Design before code
+
+Owns which work needs an approved design before any code, what a design contains, where it lives and when it is agreed. The `dev:write-design` task is the procedure for writing and reviewing one.
+
+## Agreed
+
+### Which work needs a design
+
+- Write the design first for substantive work whose approach needs questioning: several viable options, real trade-offs, or failure modes that are costly or hard to undo. Never for a chore, a trivial change or one whose approach is obvious. Why: code is cheap now and a missed approach is not. Reviewing whether code looks right misses whole failure modes, such as load on a consumer, alerting, unknown subscribers and the readiness of whatever depends on it, and writing the approach in plain English forces them out. Source: [TJ Agents `company:design-first`](https://github.com/tj-agents/company/blob/db2ceba8edfd88aeb3210fea50bed8a1685caa79/plugins/company/skills/design-first/SKILL.md); [TJentic plan, design before code](https://github.com/tjentic/tjentic/blob/c2f9be2068cc75fd391bb37cea39e891c21beec3/plans/migration/PLAN.md#design-before-code-in-every-project) (Tommy, 2026-11-30).
+
+### Where it lives
+
+- Put the design in the repository's `docs/` folder, named for the change, unless the project's `AGENTS.md` names another place. A project that documents elsewhere, such as a wiki, puts it under the feature or area it changes and follows that place's own conventions for templates and statuses. Why: the design then sits where the next contributor looks, and a project keeps the say over where. Source: [TJentic plan, design before code](https://github.com/tjentic/tjentic/blob/c2f9be2068cc75fd391bb37cea39e891c21beec3/plans/migration/PLAN.md#design-before-code-in-every-project); [TJ Agents `work:design`](https://github.com/tj-agents/work/blob/4a05cc53dd081d25c48f3e787b899f2979da65c4/.agents/work/utility/design/SKILL.md).
+
+### What a design contains
+
+- A design has these parts, in this order, in plain words, with jargon in a glossary and a reason beside every part, rule and decision. Why: each part forces out one kind of gap, and a reader who stops at the second part still knows what and why. Source: [TJ Agents `work:design`](https://github.com/tj-agents/work/blob/4a05cc53dd081d25c48f3e787b899f2979da65c4/.agents/work/utility/design/SKILL.md); [TJentic plan](https://github.com/tjentic/tjentic/blob/c2f9be2068cc75fd391bb37cea39e891c21beec3/plans/migration/PLAN.md#design-before-code-in-every-project).
+  1. A header: the work item, status, owner, reviewer and date.
+  2. **In 30 seconds**: the problem, the fix and when it is done.
+  3. **The problem**: what breaks without the change, and why the obvious shortcut fails.
+  4. **The boundary**: what is inside the change, what is outside it, and what it talks to, with a diagram when prose cannot show the parts.
+  5. **The plan**: the mechanism, then a `Rule | Why` table.
+  6. **Decisions**, each marked decided or undecided, with the options considered as `Option | Verdict | Why` (chosen, rejected or dropped) and what was given up.
+  7. **What could go wrong**: `Risk | What we do about it | Status`, covering load on consumers, alerting, unknown subscribers, readiness of what depends on it, re-runs and partial failure, and writes that destroy good data.
+  8. **Tests**: the acceptance cases that show it works, each stated as something to observe.
+  9. **Running it**: prerequisites, the steps for each environment, their order and the rollback.
+  10. **Open questions**, each with an owner.
+  11. **Delivery**: the steps or pull requests and the state of each.
+  12. A glossary and a dated change log, then a closing line saying what was not verified and when the code was read.
+- Apply the design checklist of every plugin the repository selects, such as `rust:design-checklist`: each decision it lists is answered in the design, or the design says why it does not apply. Why: the stack's own standards say which decisions a design must settle, and a design that skips them is reviewed against them later at higher cost. Source: [TJentic plan, design before code](https://github.com/tjentic/tjentic/blob/c2f9be2068cc75fd391bb37cea39e891c21beec3/plans/migration/PLAN.md#design-before-code-in-every-project).
+
+### When it is agreed
+
+- Code waits for the owner's go. Give the owner the link and wait. Why: the owner's read is where gaps surface. Source: [TJ Agents `company:design-first`](https://github.com/tj-agents/company/blob/db2ceba8edfd88aeb3210fea50bed8a1685caa79/plugins/company/skills/design-first/SKILL.md).
+- The design is agreed when its owner sets or confirms its status as accepted. Until then, code goes only into draft pull requests. Once it is accepted, mark them ready. Every pull request links the design. Why: a draft says the approach is still open, and the link lets a reviewer check the code against the decision. Source: [TJ Agents `company:design-first`](https://github.com/tj-agents/company/blob/db2ceba8edfd88aeb3210fea50bed8a1685caa79/plugins/company/skills/design-first/SKILL.md) step 4.
+- When the approach changes, including through review, update the design and its change log before the code, return its status to proposed and its open pull requests to draft until it is agreed again. Why: a design that disagrees with the code misleads the next reader. Source: [TJ Agents `company:design-first`](https://github.com/tj-agents/company/blob/db2ceba8edfd88aeb3210fea50bed8a1685caa79/plugins/company/skills/design-first/SKILL.md) step 5.
+
+```text
+Request: add retries to the export job. Several options (retry in place, a queue, a dead-letter table); a partial export can write twice.
+Design needed: write it in docs/export-retries.md with the options and the double-write risk, status proposed. Wait for the owner's go.
+Request: rename a function across one module. Obvious approach, no design.
+```
+
+## Check
+
+For a substantive change, check that an accepted design exists and that every pull request links it. Check that the design has each part above and each selected plugin's checklist answered.
