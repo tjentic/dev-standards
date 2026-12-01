@@ -1,11 +1,11 @@
 ---
 name: pull-requests
-description: Use when opening, scoping, describing, merging or cleaning up after a pull request, before calling it ready, marking it ready or asking a person to review it, or deciding whether a change belongs in this one.
+description: Use when opening, scoping, describing, merging or cleaning up after a pull request, before starting new work while you have open pull requests, before calling it ready, marking it ready or asking a person to review it, or deciding whether a change belongs in this one.
 ---
 
 # Pull requests
 
-Owns opening and describing a PR, its scope, when it is ready, landing it, and the cleanup after it merges.
+Owns opening and describing a PR, its scope, when it is ready, landing it, the cleanup after it merges, and finishing your open pull requests before new work.
 
 ## Agreed
 
@@ -44,6 +44,14 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, and t
   When the PR conflicts, disarm auto-merge if it is still armed, merge the base, then run `dev:review` on the
   delta and resolve its findings before you push. Arming auto-merge again is merging, so first meet the
   `dev:review` rule above for the new head. Source: TJ Agents merging policy.
+- Before starting new work, merge each of your own open pull requests whose checks pass and that waits on
+  nothing. For one that waits on the user's decision, ask once, plainly, at the top of your reply, never
+  inside a list of other items. Never leave a pull request in draft waiting on a decision the user has
+  already given: a rule or choice they stated in their own words is decided, as
+  [adopting conventions](../../tasks/adopting-conventions/SKILL.md) says. Why: two pull requests recording
+  rules the user had already stated sat in draft while the session moved on, buried in a status list, and
+  later sessions kept breaking the rules they described. Source: Tommy, 2026-12-01: "we cant have it working
+  on new stuff without merging the previous stuff that is FUCKJING STUPID".
 - After the merge, move the checkout to the freshly fetched default branch, delete the merged branch and
   remove its worktree once nothing is using it. A merged PR is not completion while requested work remains.
   Source: TJ Agents merge workflow.
@@ -58,4 +66,4 @@ gh pr merge 42 --auto --squash --match-head-commit "<reviewed-sha>"
 
 ## Check
 
-When opening, scoping, describing, readying or landing a PR, check its preconditions, that it does one thing, that its head meets the `dev:review` rule, and bind the merge to that head.
+When opening, scoping, describing, readying or landing a PR, check its preconditions, that it does one thing, that its head meets the `dev:review` rule, and bind the merge to that head. Before new work, land or ask about your other open pull requests.
