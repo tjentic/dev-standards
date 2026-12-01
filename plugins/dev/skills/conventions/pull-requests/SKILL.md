@@ -44,9 +44,10 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, the c
   When the PR conflicts, disarm auto-merge if it is still armed, merge the base, then run `dev:review` on the
   delta and resolve its findings before you push. Arming auto-merge again is merging, so first meet the
   `dev:review` rule above for the new head. Source: TJ Agents merging policy.
-- Before starting new work, list your own open pull requests in the repository (`gh pr list --author @me`).
-  Land each whose checks pass, whose head meets the `dev:review` rule above and that waits on nothing,
-  under the merge authority above and bound to that head. Where you lack that authority, ask the user to
+- Before starting new work, list the repository's open pull requests (`gh pr list --state open --limit 100`)
+  and take those you opened in this work, which are under the developer's own login.
+  Land each whose checks pass and that waits on nothing, once its head meets the `dev:review` rule above
+  (run it if the head has none), under the merge authority above and bound to that head. Where you lack that authority, ask the user to
   merge it. For one that waits on the user's decision, ask once, plainly, at the top of your reply, never
   inside a list of other items. Never leave a pull request in draft waiting on a decision the user has
   already given: a rule or choice they stated in their own words is decided, as
