@@ -12,6 +12,7 @@ Owns which work needs an approved design before any code, what a design contains
 ### Which work needs a design
 
 - Write the design first for substantive work whose approach needs questioning: several viable options, real trade-offs, or failure modes that are costly or hard to undo. Never for a chore, a trivial change or one whose approach is obvious. A design page wanted for other work, such as a spike or an options page, is written without this gate: it needs no approval before code. Why: code is cheap now and a missed approach is not. Reviewing whether code looks right misses whole failure modes, such as load on a consumer, alerting, unknown subscribers and the readiness of whatever depends on it, and writing the approach in plain English forces them out. Source: [TJ Agents `company:design-first`](https://github.com/tj-agents/company/blob/db2ceba8edfd88aeb3210fea50bed8a1685caa79/plugins/company/skills/design-first/SKILL.md); [TJentic plan, design before code](https://github.com/tjentic/tjentic/blob/c2f9be2068cc75fd391bb37cea39e891c21beec3/plans/migration/PLAN.md#design-before-code-in-every-project) (Tommy, 2026-11-30).
+- A change that an accepted design already covers needs no new design: follow that design and link it from the pull request. Write or amend a design only when the change departs from it. Why: the approach is already agreed, and a second design for it repeats the work and holds code in draft for nothing. Source: Tommy, 2026-12-01; https://github.com/tjentic/dev-standards/issues/13.
 
 ### Where it lives
 
@@ -47,4 +48,4 @@ Request: rename a function across one module. Obvious approach, no design.
 
 ## Check
 
-For a substantive change, check that the user accepted a design before any non-draft pull request and that every pull request links it. Check that the design covers each part above and each selected plugin's checklist.
+For a substantive change, check that an accepted design covers it, whether the user accepted it for this change or it already existed, before any non-draft pull request, and that every pull request links it. Check that the design covers each part above and each selected plugin's checklist.
