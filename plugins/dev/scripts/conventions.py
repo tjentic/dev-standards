@@ -13,7 +13,7 @@ from typing import Any
 
 type Rules = dict[str, list[dict[str, str]]]
 
-ELSEWHERE = (0, 0)
+ELSEWHERE = (-2, 0)
 
 
 def selections(host: str, root: Path, cwd: Path) -> set[str]:
@@ -88,14 +88,12 @@ def installed_root(
             owner_path = Path(owner).resolve()
             if cwd.is_relative_to(owner_path):
                 rank = (len(owner_path.parts), int(scope == "local"))
-            elif row.get("enabled") is True:
+            else:
                 # Claude records a project's install only for the folder a session
                 # started in. A folder no session started in, such as a new worktree,
                 # uses the newest install recorded for another folder; the checkout's
                 # own settings still decide which plugins are selected.
                 rank = ELSEWHERE
-            else:
-                continue
         elif scope in ("managed", "user"):
             rank = (sys.maxsize if scope == "managed" else -1, 0)
         else:
