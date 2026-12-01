@@ -41,7 +41,7 @@ Report: not complete. The installers remain; continue with them.
 
 ## Check
 
-Before starting or resuming work, check for existing work and choose the branch base, name and checkout as [branching](../branching/SKILL.md) describes.
+Before starting or resuming work, check for existing work and choose the branch base, name and checkout as [branching](../branching/SKILL.md) describes. Before starting new work, finish your open pull requests as [pull requests](../pull-requests/SKILL.md) describes.
 
 ```text
 Task: fix the CSV export bug and open a PR.
