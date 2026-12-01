@@ -45,18 +45,19 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, the c
   delta and resolve its findings before you push. Arming auto-merge again is merging, so first meet the
   `dev:review` rule above for the new head. Source: TJ Agents merging policy.
 - Before starting new work, list the open pull requests you or an earlier session of yours opened in this
-  repository (`gh pr list --author @me`, which under the developer's login also shows ones the user wrote
-  themselves; leave those alone). Land each whose checks pass and that waits on nothing, once its head
-  meets the `dev:review` rule above, under the merge authority above and bound to that head. Run the
-  review if the head has none and resolve its findings as [review findings](../review-findings/SKILL.md)
-  says; where you may not fix them, report them and do not merge. Where you lack merge authority, ask the
-  user to merge it. For one that waits on the user's decision, ask once, plainly, at the top of your
-  reply, never inside a list of other items. Never leave a pull request in draft waiting on a decision the user has
-  already given: a rule or choice they stated in their own words is decided, as
-  [adopting conventions](../../tasks/adopting-conventions/SKILL.md) says. Why: two pull requests recording
-  rules the user had already stated sat in draft while the session moved on, buried in a status list, and
-  later sessions kept breaking the rules they described. Source: Tommy, 2026-12-01: "we cant have it working
-  on new stuff without merging the previous stuff".
+  repository (`gh pr list --state open --author @me --limit 100`). Under the developer's login that also
+  shows pull requests the user wrote; yours are those with your attribution footer or commit trailer or
+  a branch you created, and you leave the rest alone. Land each whose checks pass and that waits on
+  nothing, once its head meets the `dev:review` rule above, under the merge authority above and bound to
+  that head. Run the review if the head has none and resolve its findings as
+  [review findings](../review-findings/SKILL.md) says; where you may not fix them, report them and do not
+  merge. Where you lack merge authority, ask the user to merge it. For one that waits on the user's
+  decision, ask once, plainly, at the top of your reply, never inside a list of other items. Never leave a
+  pull request in draft waiting on a decision the user has already given: a rule or choice they stated in
+  their own words is decided, as [adopting conventions](../../tasks/adopting-conventions/SKILL.md) says.
+  Why: two pull requests recording rules the user had already stated sat in draft while the session moved
+  on, buried in a status list, and later sessions kept breaking the rules they described. Source: Tommy,
+  2026-12-01: "we cant have it working on new stuff without merging the previous stuff".
 - After the merge, move the checkout to the freshly fetched default branch, delete the merged branch and
   remove its worktree once nothing is using it. A merged PR is not completion while requested work remains.
   Source: TJ Agents merge workflow.
