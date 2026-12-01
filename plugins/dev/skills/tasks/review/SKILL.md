@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review a PR, commit range, commit, or working change with the current host's native reviewer and the target checkout's adopted conventions. Return one set of actionable findings within the requested scope.
+description: Use before a pull request is called ready, marked ready, sent to a person for review or merged, and to review a PR, commit range, commit, or working change. Runs the current host's native reviewer with the target checkout's adopted conventions and returns one set of actionable findings within the requested scope.
 ---
 
 # Review a change
