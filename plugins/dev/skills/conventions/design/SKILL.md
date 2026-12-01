@@ -48,4 +48,4 @@ Request: rename a function across one module. Obvious approach, no design.
 
 ## Check
 
-For a change that needs a design or that follows one or more accepted designs, check before any non-draft pull request that what accepted designs leave undecided, judged with how it meets what they decide, needs no design of its own or has one the user accepted, and that every pull request links each design the change follows. Check that a design written for the change covers each part above and each selected plugin's checklist.
+For a change that needs a design, or that follows or departs from an accepted design, check before any non-draft pull request that what accepted designs leave undecided, judged with how it meets what they decide, needs no design of its own or has one the user accepted, that any departure from an accepted design has been amended into it and accepted again, and that every pull request links the change's own design, if it has one, and each other accepted design it follows. Check that a design written for the change covers each part above and each selected plugin's checklist.
