@@ -44,12 +44,14 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, the c
   When the PR conflicts, disarm auto-merge if it is still armed, merge the base, then run `dev:review` on the
   delta and resolve its findings before you push. Arming auto-merge again is merging, so first meet the
   `dev:review` rule above for the new head. Source: TJ Agents merging policy.
-- Before starting new work, list the repository's open pull requests (`gh pr list --state open --limit 100`)
-  and take those you opened in this work, which are under the developer's own login.
-  Land each whose checks pass and that waits on nothing, once its head meets the `dev:review` rule above
-  (run it if the head has none), under the merge authority above and bound to that head. Where you lack that authority, ask the user to
-  merge it. For one that waits on the user's decision, ask once, plainly, at the top of your reply, never
-  inside a list of other items. Never leave a pull request in draft waiting on a decision the user has
+- Before starting new work, list the open pull requests you or an earlier session of yours opened in this
+  repository (`gh pr list --author @me`, which under the developer's login also shows ones the user wrote
+  themselves; leave those alone). Land each whose checks pass and that waits on nothing, once its head
+  meets the `dev:review` rule above, under the merge authority above and bound to that head. Run the
+  review if the head has none and resolve its findings as [review findings](../review-findings/SKILL.md)
+  says; where you may not fix them, report them and do not merge. Where you lack merge authority, ask the
+  user to merge it. For one that waits on the user's decision, ask once, plainly, at the top of your
+  reply, never inside a list of other items. Never leave a pull request in draft waiting on a decision the user has
   already given: a rule or choice they stated in their own words is decided, as
   [adopting conventions](../../tasks/adopting-conventions/SKILL.md) says. Why: two pull requests recording
   rules the user had already stated sat in draft while the session moved on, buried in a status list, and
