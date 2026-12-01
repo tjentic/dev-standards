@@ -41,8 +41,9 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, and t
   you push to the branch, or as soon as you see that someone else has. Why: a push by someone with write
   permission leaves it armed, so that head could merge unreviewed
   ([GitHub Docs, automatically merging a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request)).
-  On a conflicted PR, merge the base and run `dev:review` on the delta before you push. Arming it again is
-  merging, so first meet the `dev:review` rule above for the new head. Source: TJ Agents merging policy.
+  GitHub disables auto-merge on a conflicted PR: merge the base and run `dev:review` on the delta before you
+  push. Arming auto-merge again is merging, so first meet the `dev:review` rule above for the new head.
+  Source: TJ Agents merging policy.
 - After the merge, move the checkout to the freshly fetched default branch, delete the merged branch and
   remove its worktree once nothing is using it. A merged PR is not completion while requested work remains.
   Source: TJ Agents merge workflow.
