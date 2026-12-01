@@ -48,4 +48,4 @@ Request: rename a function across one module. Obvious approach, no design.
 
 ## Check
 
-For a substantive change, check before any non-draft pull request that what accepted designs leave undecided, judged with how it meets what they decide, needs no design or has one the user accepted, and that every pull request links each design the change follows. For any change that departs from an accepted design, check that the design was updated and accepted again before any non-draft pull request. Check that a design written for the change covers each part above and each selected plugin's checklist.
+For a substantive change, check before any non-draft pull request that what accepted designs leave undecided, judged with how it meets what they decide, needs no design or has one the user accepted, and that every pull request links each design the change follows or departs from. For any change that departs from an accepted design, check that the design was updated and accepted again before any non-draft pull request. Check that a design written for the change covers each part above and each selected plugin's checklist.
