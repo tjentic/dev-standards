@@ -8,7 +8,7 @@ returns one set of findings.
 
 In Claude Code invoke `/dev:review` with the PR or range. In Codex select
 `dev:review` from the skill picker and give it the same target.
-Use `dev:write-design` to write and review a design before substantive work that no accepted design covers, and `dev:respond-comments` to answer reviewers on your own pull request.
+Use `dev:write-design` to write and review a design before substantive work whose approach no accepted design decides, and `dev:respond-comments` to answer reviewers on your own pull request.
 [Install the plugin](docs/install/README.md) · [Review procedure](plugins/dev/skills/tasks/review/SKILL.md) · [Design procedure](plugins/dev/skills/tasks/write-design/SKILL.md)
 
 ## Using the conventions
