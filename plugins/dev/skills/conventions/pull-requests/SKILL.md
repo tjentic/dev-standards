@@ -1,11 +1,11 @@
 ---
 name: pull-requests
-description: Use when opening, scoping, describing, merging or cleaning up after a pull request, or deciding whether a change belongs in this one.
+description: Use when opening, scoping, describing, merging or cleaning up after a pull request, before calling it ready, marking it ready or asking a person to review it, or deciding whether a change belongs in this one.
 ---
 
 # Pull requests
 
-Owns opening and describing a PR, its scope, landing it, and the cleanup after it merges.
+Owns opening and describing a PR, its scope, when it is ready, landing it, and the cleanup after it merges.
 
 ## Agreed
 
@@ -24,22 +24,31 @@ Owns opening and describing a PR, its scope, landing it, and the cleanup after i
 - When the change has an approved design, link it under the why. Open the pull request as a draft until the design is accepted, as [design](../design/SKILL.md) describes. Source: [TJ Agents `company:open-pr`](https://github.com/tj-agents/company/blob/db2ceba8edfd88aeb3210fea50bed8a1685caa79/plugins/company/skills/open-pr/SKILL.md) rule 5.
 - Opening a PR is not a stopping point. Continue the authorized work and watch CI as
   [verification](../verification/SKILL.md) describes. Source: TJ Agents PR procedure.
+- Before you call a pull request ready, mark it ready, ask a person to review it or merge it, run
+  [`dev:review`](../../tasks/review/SKILL.md) yourself on its exact head and resolve its findings as
+  [review findings](../review-findings/SKILL.md) says. After fixes, run `dev:review` again on the delta they
+  added. Opening a pull request that is not a draft marks it ready, and arming auto-merge merges it. The
+  host's built-in code review alone, or a reviewer you brief yourself, does not count. Why: the built-in
+  review skips the selected conventions and your own brief covers only what you thought of, so a pull request
+  is called ready with defects still in it. Source: Tommy, 2026-12-01.
 - Merge only with the authority the user or repository grants, and never bypass a ruleset or required check.
   Bind the merge to the reviewed head with `--match-head-commit`, using the repository's merge method. Why:
   CI must pass on exactly the reviewed commit, and a later push must not land unreviewed. Source: TJ Agents
   merging policy; GitHub CLI `gh pr merge`.
 - After auto-merge is armed, a failed check is reported with its job and log and then fixed; never re-run
   or toggle a genuine failure to get it green. GitHub disables auto-merge on a conflicted PR: merge the
-  base, review the delta and arm it again. Source: TJ Agents merging policy.
+  base, run `dev:review` on the delta and arm it again. Source: TJ Agents merging policy.
 - After the merge, move the checkout to the freshly fetched default branch, delete the merged branch and
   remove its worktree once nothing is using it. A merged PR is not completion while requested work remains.
   Source: TJ Agents merge workflow.
 
 ```sh
-gh pr create --title "Quote CSV fields that contain commas" --body-file body.md
+gh pr create --draft --title "Quote CSV fields that contain commas" --body-file body.md
+# Run dev:review on the head and resolve its findings.
+gh pr ready 42
 gh pr merge 42 --auto --squash --match-head-commit "$(git rev-parse HEAD)"
 ```
 
 ## Check
 
-When opening, scoping, describing or landing a PR, check its preconditions, that it does one thing, and bind the merge to the reviewed head.
+When opening, scoping, describing, readying or landing a PR, check its preconditions, that it does one thing, that `dev:review` covers its head before it is called ready, and bind the merge to that head.
