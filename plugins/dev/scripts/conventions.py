@@ -13,6 +13,8 @@ from typing import Any
 
 type Rules = dict[str, list[dict[str, str]]]
 
+ELSEWHERE = (0, 0)
+
 
 def selections(host: str, root: Path, cwd: Path) -> set[str]:
     enabled: dict[str, bool] = {}
@@ -83,15 +85,26 @@ def installed_root(
             owner = row.get("projectPath")
             if not isinstance(owner, str) or not Path(owner).is_absolute():
                 continue
-            if not cwd.is_relative_to(Path(owner).resolve()):
+            owner_path = Path(owner).resolve()
+            if cwd.is_relative_to(owner_path):
+                rank = (len(owner_path.parts), int(scope == "local"))
+            elif row.get("enabled") is True:
+                # Claude records a project's install only for the folder a session
+                # started in. A folder no session started in, such as a new worktree,
+                # uses the newest install recorded for another folder; the checkout's
+                # own settings still decide which plugins are selected.
+                rank = ELSEWHERE
+            else:
                 continue
-            rank = (len(Path(owner).resolve().parts), int(scope == "local"))
         elif scope in ("managed", "user"):
             rank = (sys.maxsize if scope == "managed" else -1, 0)
         else:
             continue
         matches_by_scope.setdefault(rank, []).append(row)
-    matches = matches_by_scope[max(matches_by_scope)] if matches_by_scope else []
+    best = max(matches_by_scope, default=None)
+    matches = matches_by_scope[best] if best is not None else []
+    if best == ELSEWHERE:
+        matches = [max(matches, key=lambda row: str(row.get("lastUpdated", "")))]
     if len(matches) != 1 or matches[0].get("enabled") is not True:
         raise ValueError("missing, disabled, or ambiguous in the Claude inventory")
     location = matches[0].get("readFromFolder") or matches[0].get("installPath")
