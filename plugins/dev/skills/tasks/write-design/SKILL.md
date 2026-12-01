@@ -1,13 +1,13 @@
 ---
 name: write-design
-description: Use to write a design for substantive work, get it reviewed independently against the project's selected conventions and accepted by the user, then build it in steps.
+description: Use to write a design for substantive work that no accepted design covers, get it reviewed independently against the project's selected conventions and accepted by the user, then build it in steps.
 ---
 
 # Write and review a design
 
 Follow this procedure for work that `dev:design` says needs a design. The convention owns what the design contains; this task owns the order of the work and who does what.
 
-1. **Decide whether it needs a design.** Apply the rule in `dev:design`. If the work does not need one, say so in a line and carry on. Source: [TJ Agents `company:design-first`](https://github.com/tj-agents/company/blob/db2ceba8edfd88aeb3210fea50bed8a1685caa79/plugins/company/skills/design-first/SKILL.md).
+1. **Decide whether it needs a design.** First look for an accepted design that already decides the change's approach. If one does, link it, say so in a line and build, skipping the rest. Otherwise apply the rule in `dev:design`; if the work does not need a design, say so in a line and carry on. Source: [TJ Agents `company:design-first`](https://github.com/tj-agents/company/blob/db2ceba8edfd88aeb3210fea50bed8a1685caa79/plugins/company/skills/design-first/SKILL.md).
 2. **Read before writing.** Read the code, the contributor instructions and the existing designs for the area the change touches. The background and the risks come from what the code does today, not from memory. Source: [TJ Agents `work:design`](https://github.com/tj-agents/work/blob/4a05cc53dd081d25c48f3e787b899f2979da65c4/.agents/work/utility/design/SKILL.md) (its closing line records when the code was read).
 3. **Write the design** where `dev:design` says it lives, with every part it lists. Set its status to proposed.
 4. **Apply the stack checklists.** Run the `dev:review` resolver (`scripts/conventions.py --host <host> --project .`) and read each returned convention named `design-checklist`. Answer every decision it lists in the design. Source: [TJentic plan, design before code](https://github.com/tjentic/tjentic/blob/c2f9be2068cc75fd391bb37cea39e891c21beec3/plans/migration/PLAN.md#design-before-code-in-every-project).
