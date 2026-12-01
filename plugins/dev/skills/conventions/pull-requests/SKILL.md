@@ -37,11 +37,13 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, and t
   CI must pass on exactly the reviewed commit, and a later push must not land unreviewed. Source: TJ Agents
   merging policy; GitHub CLI `gh pr merge`.
 - After auto-merge is armed, a failed check is reported with its job and log and then fixed; never re-run
-  or toggle a genuine failure to get it green. Before pushing to the branch, disarm it with
-  `gh pr merge <number> --disable-auto`. GitHub disables auto-merge on a conflicted PR: merge the base. Arm
-  it again only once `dev:review` covers the new head. Why: a push by someone with write permission leaves
-  auto-merge armed, so the new head could merge unreviewed. Source: TJ Agents merging policy;
-  [GitHub Docs, automatically merging a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request).
+  or toggle a genuine failure to get it green. GitHub disables auto-merge on a conflicted PR: merge the
+  base, run `dev:review` on the delta and arm it again. Disarm it with `gh pr merge <number> --disable-auto`
+  before you push to the branch, or as soon as you see that someone else has, and arm it again only once
+  `dev:review` covers the new head. Why: a push by someone with write permission leaves it armed, so that
+  head could merge unreviewed
+  ([GitHub Docs, automatically merging a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request)).
+  Source: TJ Agents merging policy.
 - After the merge, move the checkout to the freshly fetched default branch, delete the merged branch and
   remove its worktree once nothing is using it. A merged PR is not completion while requested work remains.
   Source: TJ Agents merge workflow.
@@ -49,9 +51,9 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, and t
 ```sh
 gh pr create --draft --title "Quote CSV fields that contain commas" --body-file body.md
 # Run dev:review on the head. Push any fixes and run it again on what they added.
-reviewed=$(git rev-parse HEAD)   # the head dev:review covers, with its findings resolved
 gh pr ready 42
-gh pr merge 42 --auto --squash --match-head-commit "$reviewed"
+# Write out the full head SHA the last dev:review covered, not whatever HEAD is now.
+gh pr merge 42 --auto --squash --match-head-commit "<reviewed-sha>"
 ```
 
 ## Check
