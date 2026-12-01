@@ -47,10 +47,10 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, the c
 - Before starting new work, list the open pull requests you or an earlier session of yours opened in this
   repository (`gh pr list --state open --author @me --limit 100`). Under the developer's login that also
   shows pull requests the user wrote; yours are those with your attribution footer or commit trailer or
-  a branch you created, and you leave the rest alone. Land each whose checks pass and that waits on
-  nothing, once its head meets the `dev:review` rule above, under the merge authority above and bound to
-  that head. Run the review if the head has none and resolve its findings as
-  [review findings](../review-findings/SKILL.md) says; where you may not fix them, report them and do not
+  a branch you created, and you leave the rest alone. When you cannot tell whose one is, ask the user.
+  Land each whose checks pass and that waits on nothing, once its head meets the `dev:review` rule above,
+  under the merge authority above and bound to that head. Run the review if the head has none and resolve
+  its findings as [review findings](../review-findings/SKILL.md) says; where you may not fix them, report them and do not
   merge. Where you lack merge authority, ask the user to merge it. For one that waits on the user's
   decision, ask once, plainly, at the top of your reply, never inside a list of other items. Never leave a
   pull request in draft waiting on a decision the user has already given: a rule or choice they stated in
