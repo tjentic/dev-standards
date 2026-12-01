@@ -40,7 +40,7 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, and t
   or toggle a genuine failure to get it green. GitHub disables auto-merge on a conflicted PR: merge the
   base, run `dev:review` on the delta and arm it again. Disarm it with `gh pr merge <number> --disable-auto`
   before you push to the branch, or as soon as you see that someone else has, and arm it again only once
-  `dev:review` covers the new head. Why: a push by someone with write permission leaves it armed, so that
+  `dev:review` covers the new head and its findings are resolved. Why: a push by someone with write permission leaves it armed, so that
   head could merge unreviewed
   ([GitHub Docs, automatically merging a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request)).
   Source: TJ Agents merging policy.
@@ -52,7 +52,7 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, and t
 gh pr create --draft --title "Quote CSV fields that contain commas" --body-file body.md
 # Run dev:review on the head. Push any fixes and run it again on what they added.
 gh pr ready 42
-# Write out the full head SHA the last dev:review covered, not whatever HEAD is now.
+# Write out the full head SHA the last dev:review covered, with its findings resolved, not whatever HEAD is now.
 gh pr merge 42 --auto --squash --match-head-commit "<reviewed-sha>"
 ```
 
