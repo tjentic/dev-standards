@@ -25,8 +25,11 @@ Owns the unit of work, the path from a request to its finished outcome, and defe
   review-fix workflow.
 - Split work too big for one PR into phases that each leave the tree building and passing, each with its own
   verification check. A phase that ships something a later phase consumes states the exact shape it
-  returns. Keep the decisions, evidence and next action in the tracked plan. Source: TJ Agents plan
-  convention.
+  returns. Keep the current checkpoint, the next action and the evidence of what passed and failed in the
+  tracked plan, `plans/<name>/PLAN.md`, and delete it once the work is finished; Git keeps its history. A
+  decision goes to the document that owns it, such as the design or the rule it changes, never only into the
+  plan. Why: a plan is a working document, and a decision kept only there is lost when the plan is deleted.
+  Source: TJ Agents plan convention; Tommy, 2026-12-02.
 - When a check, rule or shared tool is wrong, fix it in the repository that owns it or report it to the user;
   never weaken it locally. When a rule is ambiguous or silent, propose concrete wording and keep working
   under the existing rule. Source: TJ Agents engineering session policy.

@@ -8,8 +8,11 @@ returns one set of findings.
 
 In Claude Code invoke `/dev:review` with the PR or range. In Codex select
 `dev:review` from the skill picker and give it the same target.
-Use `dev:write-design` to write and review a design before building a big plan whose approach no accepted design decides, and `dev:respond-comments` to answer reviewers on your own pull request.
-[Install the plugin](docs/install/README.md) · [Review procedure](plugins/dev/skills/tasks/review/SKILL.md) · [Design procedure](plugins/dev/skills/tasks/write-design/SKILL.md)
+Use `dev:respond-comments` to answer reviewers on your own pull request.
+Requirements and design before code are the `design` plugin's, from
+[design-standards](https://github.com/tjentic/design-standards). Claude Code installs it
+with `dev`, which depends on it; in Codex, select it yourself.
+[Install the plugin](docs/install/README.md) · [Review procedure](plugins/dev/skills/tasks/review/SKILL.md)
 
 ## Using the conventions
 
@@ -25,7 +28,6 @@ subject. A project's own instructions and explicit exceptions take precedence.
 | [`dev:review-findings`](plugins/dev/skills/conventions/review-findings/SKILL.md) | Review scope, severity and fixing findings |
 | [`dev:verification`](plugins/dev/skills/conventions/verification/SKILL.md) | Local checks, CI waits, failing tests and suspected flakes |
 | [`dev:work-items`](plugins/dev/skills/conventions/work-items/SKILL.md) | Tracker selection, creating and resolving items |
-| [`dev:design`](plugins/dev/skills/conventions/design/SKILL.md) | Which work needs an approved design before code, where it lives, what it contains, when it is agreed and what happens once it is built |
 | [`dev:comments`](plugins/dev/skills/conventions/comments/SKILL.md) | When a code comment earns its place, and how a TODO is written |
 | [`dev:logging`](plugins/dev/skills/conventions/logging/SKILL.md) | What is logged, and where routine detail goes instead |
 
@@ -42,8 +44,8 @@ the agent. Both clients list each convention by its description, and
 This repository follows the
 [publisher layout](https://github.com/tjentic/plugin-template#how-a-publisher-is-laid-out).
 The `dev` plugin lives at `plugins/dev/`. Its rule sets are in
-`skills/conventions/` and its procedures, `review`, `write-design`,
-`respond-comments` and `adopting-conventions`, are in `skills/tasks/`. Both plugin manifests list both folders.
+`skills/conventions/` and its procedures, `review`, `respond-comments` and
+`adopting-conventions`, are in `skills/tasks/`. Both plugin manifests list both folders.
 `scripts/conventions.py` finds the conventions of each plugin a project selected,
 for `dev:review`.
 
