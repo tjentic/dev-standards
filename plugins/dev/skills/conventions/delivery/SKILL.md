@@ -17,8 +17,7 @@ Owns the unit of work, the path from a request to its finished outcome, and defe
   to change, and settle the success condition from repository evidence. Source: TJ Agents feature workflow.
 - Repair a defect at its cause. Reproduce it or anchor it in direct evidence, separate the symptom from the
   first incorrect state, make the smallest repair that corrects the cause, and add a regression test at the
-  tier [testing](../testing/SKILL.md) gives the code that failed, which fails before the repair and passes
-  after. Never suppress an error, weaken an assertion,
+  tier [testing](../testing/SKILL.md) gives the code that failed, which fails before the repair and passes after. Run it before the repair locally when its environment exists; otherwise push it first and let CI show the failure. Never suppress an error, weaken an assertion,
   skip coverage or widen a timeout to get a pass. Source: TJ Agents bugfix workflow.
 - One writer per checkout. A concurrent writer or build gets its own worktree. Independent read-only
   questions may run in parallel; the parent keeps the diagnosis, design decisions and final judgment, and
