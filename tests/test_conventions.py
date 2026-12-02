@@ -171,6 +171,42 @@ def test_scope_uses_active_claude_copy_only(tmp_path: Path) -> None:
         conventions.installed_root("claude", "stack@m", rows, project, tmp_path)
 
 
+def test_claude_uses_the_newest_install_recorded_for_another_folder(
+    tmp_path: Path,
+) -> None:
+    project = tmp_path / "new-worktree"
+    rows = [
+        {
+            "id": "stack@m",
+            "enabled": True,
+            "scope": "local",
+            "projectPath": str(tmp_path / owner),
+            "installPath": str(tmp_path / revision),
+            "lastUpdated": updated,
+        }
+        for owner, revision, updated in [
+            ("main", "old", "2026-01-01T00:00:00.000Z"),
+            ("other", "new", "2026-02-01T00:00:00.000Z"),
+        ]
+    ]
+    assert (
+        conventions.installed_root("claude", "stack@m", rows, project, tmp_path)
+        == tmp_path / "new"
+    )
+    rows.append(
+        {
+            "id": "stack@m",
+            "enabled": True,
+            "scope": "user",
+            "installPath": str(tmp_path / "user"),
+        }
+    )
+    assert (
+        conventions.installed_root("claude", "stack@m", rows, project, tmp_path)
+        == tmp_path / "user"
+    )
+
+
 def test_redirected_nonconvention_is_a_reported_gap(tmp_path: Path) -> None:
     tool = tmp_path / "standards/tool.md"
     tool.parent.mkdir()

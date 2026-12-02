@@ -8,7 +8,7 @@ returns one set of findings.
 
 In Claude Code invoke `/dev:review` with the PR or range. In Codex select
 `dev:review` from the skill picker and give it the same target.
-Use `dev:write-design` to write and review a design before substantive work, and `dev:respond-comments` to answer reviewers on your own pull request.
+Use `dev:write-design` to write and review a design before building a big plan whose approach no accepted design decides, and `dev:respond-comments` to answer reviewers on your own pull request.
 [Install the plugin](docs/install/README.md) · [Review procedure](plugins/dev/skills/tasks/review/SKILL.md) · [Design procedure](plugins/dev/skills/tasks/write-design/SKILL.md)
 
 ## Using the conventions
@@ -21,12 +21,12 @@ subject. A project's own instructions and explicit exceptions take precedence.
 | [`dev:delivery`](plugins/dev/skills/conventions/delivery/SKILL.md) | The unit of work, defect repair, plans and reporting |
 | [`dev:branching`](plugins/dev/skills/conventions/branching/SKILL.md) | Existing work, branch base and name, and cleanup |
 | [`dev:commits`](plugins/dev/skills/conventions/commits/SKILL.md) | Commit cadence, staging, messages and pushing |
-| [`dev:pull-requests`](plugins/dev/skills/conventions/pull-requests/SKILL.md) | Opening, scoping, describing and landing a PR, when it is ready, and what one PR contains |
+| [`dev:pull-requests`](plugins/dev/skills/conventions/pull-requests/SKILL.md) | Opening, scoping, describing and landing a PR, when it is ready, what one PR contains, and finishing open PRs before new work |
 | [`dev:review-findings`](plugins/dev/skills/conventions/review-findings/SKILL.md) | Review scope, severity and fixing findings |
 | [`dev:verification`](plugins/dev/skills/conventions/verification/SKILL.md) | Local checks, CI waits, failing tests and suspected flakes |
 | [`dev:testing`](plugins/dev/skills/conventions/testing/SKILL.md) | Which tests to write, their tier, what they assert and when to use a test double |
 | [`dev:work-items`](plugins/dev/skills/conventions/work-items/SKILL.md) | Tracker selection, creating and resolving items |
-| [`dev:design`](plugins/dev/skills/conventions/design/SKILL.md) | Which work needs an approved design before code, what a design contains and when it is agreed |
+| [`dev:design`](plugins/dev/skills/conventions/design/SKILL.md) | Which work needs an approved design before code, where it lives, what it contains, when it is agreed and what happens once it is built |
 | [`dev:comments`](plugins/dev/skills/conventions/comments/SKILL.md) | When a code comment earns its place, and how a TODO is written |
 | [`dev:logging`](plugins/dev/skills/conventions/logging/SKILL.md) | What is logged, and where routine detail goes instead |
 

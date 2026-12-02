@@ -20,6 +20,9 @@ skill runs the review itself.
 - Report a finding with its file and line, triggering condition, consequence, and the convention it breaks
   or the failure it demonstrates. Drop preferences, issues CI already reports, and pre-existing defects the
   change neither exposes nor worsens. Source: TJ Agents review utility.
+- A triggering condition names the real caller, input or upstream contract that produces it. Drop a finding
+  about a case nothing produces, and add no code to handle it. Why: handling for a case nothing produces is
+  code no caller needs, and it stays to be maintained until someone removes it. Source: Tommy, 2026-12-01.
 - A review-only request ends at the findings. Fix them only when the user asks or the implementing work
   covers it. Source: TJ Agents review-fix workflow.
 - Fix each finding on the reviewed branch, one finding or tightly coupled group at a time, with a test that
