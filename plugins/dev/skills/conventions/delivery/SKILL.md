@@ -18,8 +18,7 @@ Owns the unit of work, the path from a request to its finished outcome, and defe
 - Repair a defect at its cause. Reproduce it or anchor it in direct evidence, separate the symptom from the
   first incorrect state, make the smallest repair that corrects the cause, and add a regression test at the
   tier [testing](../testing/SKILL.md) gives the code that failed, which fails before the repair and passes
-  after. Show it failing before the repair: locally when its environment exists, otherwise in CI on a commit
-  that adds the test without the repair, whose expected failure is not a red run to fix. Never suppress an
+  after. Run it before the repair to see it fail when its environment exists locally; when it doesn't, say in the PR that the failure wasn't shown. Never suppress an
   error, weaken an assertion, skip coverage or widen a timeout to get a pass. Source: TJ Agents bugfix
   workflow.
 - One writer per checkout. A concurrent writer or build gets its own worktree. Independent read-only
