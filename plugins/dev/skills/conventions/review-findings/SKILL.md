@@ -30,9 +30,9 @@ skill runs the review itself.
   severity and record its disposition with the evidence. Move a finding elsewhere only when it pre-existed
   and the change does not worsen it, and record it in the project's tracker with a resolution condition.
   Source: TJ Agents review lifecycle and review-fix workflow.
-- Review again only the delta the fixes added. After a rebase, compare the patch series with
-  `git range-diff` and review only the changed patches. If the earlier range cannot be recovered, say so
-  and review the whole change; never guess a baseline. Source: TJ Agents incremental review.
+- After fixing, review the whole change again at its new head, from its merge base, before it merges.
+  Why: a fix reviewed alone can break what it touches, and only a review of the final head covers what
+  merges. Source: Tommy, 2026-12-02.
 
 ```text
 Review 3f1c2a9..8e04d17: HIGH src/export.py:41, a title containing a comma splits the CSV row.

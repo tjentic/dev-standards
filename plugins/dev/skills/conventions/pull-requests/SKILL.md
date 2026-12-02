@@ -27,7 +27,7 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, the c
 - Before you call a pull request ready, mark it ready, ask a person to review it or merge it, have its
   exact head covered by a [`dev:review`](../../tasks/review/SKILL.md) you ran yourself, and resolve the
   findings as [review findings](../review-findings/SKILL.md) says. After fixes, run `dev:review` again on the
-  delta they added. Where you may not fix a finding, such as when asked only to merge, report it and do not
+  whole change at its new head. Where you may not fix a finding, such as when asked only to merge, report it and do not
   take the step. Opening a pull request that is not a draft marks it ready, and arming auto-merge merges it.
   The host's built-in code review alone, or a reviewer you brief yourself, does not count. Why: the built-in
   review skips the selected conventions and your own brief covers only what you thought of, so a pull request
@@ -42,7 +42,7 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, the c
   permission leaves it armed, so that head could merge unreviewed
   ([GitHub Docs, automatically merging a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request)).
   When the PR conflicts, disarm auto-merge if it is still armed, merge the base, then run `dev:review` on the
-  delta and resolve its findings before you push. Arming auto-merge again is merging, so first meet the
+  whole change at the new head and resolve its findings before you push. Arming auto-merge again is merging, so first meet the
   `dev:review` rule above for the new head. Source: TJ Agents merging policy.
 - Before starting new work, list the open pull requests you or an earlier session of yours opened in this
   repository (`gh pr list --state open --author @me --limit 100`). Under the developer's login that also
@@ -64,7 +64,7 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, the c
 
 ```sh
 gh pr create --draft --title "Quote CSV fields that contain commas" --body-file body.md
-# Run dev:review on the head. Fix and review each delta until every finding is resolved, then push.
+# Run dev:review on the head. Fix, then review the whole change again, until no finding remains; then push.
 gh pr ready 42
 # Write out the full SHA of the head that meets the dev:review rule, not whatever HEAD is now.
 gh pr merge 42 --auto --squash --match-head-commit "<reviewed-sha>"
