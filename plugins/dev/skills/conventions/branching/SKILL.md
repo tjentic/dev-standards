@@ -24,4 +24,4 @@ git worktree add -b feature/csv-export .worktrees/csv-export "origin/$default"  
 
 ## Check
 
-Check that work continues the branch or PR that covers it, a new branch starts from the fresh default as `<type>/<kebab-name>` in `.worktrees/`, and only provably dead branches are deleted.
+Check that work continues the branch or PR that covers it, a new branch starts from the fresh default as a lowercase `<type>/<kebab-name>` in `.worktrees/`, and only provably dead branches are deleted.
