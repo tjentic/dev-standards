@@ -39,4 +39,4 @@ End with the comparison and paths, the native reviewer's outcome, conventions ap
 
 ## Acting on findings
 
-Act on findings only in work you are changing; a review-only request ends at the findings. Fix each finding on the reviewed branch, with a test that fails before the fix and passes after where the defect is testable. Defer only a finding that pre-existed and the change doesn't worsen, recording it with a resolution condition as [`dev:work-items`](../../conventions/work-items/SKILL.md) says. After fixing, review the whole change again from its merge base at the new head.
+Fix findings only in work you are implementing or the user asks you to fix; a review-only request ends at the findings. Fix each finding on the reviewed branch, with a test that fails before the fix and passes after where the defect is testable. Defer only a finding that pre-existed and the change doesn't worsen, recording it with a resolution condition as [`dev:work-items`](../../conventions/work-items/SKILL.md) says. After fixing, review the whole change again from its merge base at the new head.
