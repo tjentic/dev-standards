@@ -11,7 +11,7 @@ Resolve the requested checkout, comparison and path limits. For a PR, use its
 actual base and head and freeze their merge base and head as full commit IDs.
 For an explicit two-endpoint diff, preserve both endpoints. For working changes,
 record the staged, unstaged and relevant untracked files. Read the contributor
-instructions governing the affected paths. Keep review read-only.
+instructions governing the affected paths. Review is read-only.
 
 ### Run the native reviewer
 
@@ -19,7 +19,7 @@ The calling skill dispatches one native pass. Inside an existing native review
 (`codex review` or Claude's built-in `code-review`), examine the supplied
 candidate directly and return findings to the caller. The caller waits for the
 result and applies the supplemental conventions below. The native reviewer
-receives the host's ordinary project instructions. Keep its target intact. For a committed
+receives the host's ordinary project instructions. For a committed
 candidate, use a clean checkout at the frozen head. If necessary use a disposable
 detached checkout and keep the user's checkout in place. Resolve project
 selections in the actual target context. Surface any local selection or host
@@ -76,9 +76,7 @@ in-scope defect once. Report each finding with its file and line, the condition 
 consequence, and the convention it breaks or the failure it demonstrates. A
 triggering condition names the real caller, input or upstream contract that
 produces it. Drop a finding about a case nothing produces, and add no code to
-handle it. Why: handling for a case nothing produces is code no caller needs,
-and it stays to be maintained until someone removes it. Source: Tommy,
-2026-12-01.
+handle it.
 
 Rate each finding `CRITICAL`, an immediately exploitable security, data-loss or
 catastrophic availability defect; `HIGH`, a likely correctness, security or
@@ -91,15 +89,12 @@ applied, checks actually run and any coverage gaps.
 ## Acting on findings
 
 - Fix each finding on the reviewed branch, with a test that fails before the fix
-  and passes after it where the defect is testable. Source: Tommy, 2026-12-03.
+  and passes after it where the defect is testable.
 - Move a finding elsewhere only when it pre-existed and the change does not
   worsen it, and record it in the project's tracker with a resolution condition
-  as [`dev:work-items`](../../conventions/work-items/SKILL.md) says. Source:
-  Tommy, 2026-12-03.
+  as [`dev:work-items`](../../conventions/work-items/SKILL.md) says.
 - After fixing, review the whole change again at its new head, from its merge
-  base, before it merges. Why: a fix reviewed alone can break what it touches,
-  and only a review of the final head covers what merges. Source: Tommy,
-  2026-12-02.
+  base, before it merges.
 
 ```text
 Review 3f1c2a9..8e04d17: HIGH src/export.py:41, a title containing a comma splits the CSV row.
