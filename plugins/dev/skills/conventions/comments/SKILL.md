@@ -5,20 +5,13 @@ description: Use when writing or reviewing explanatory comments in code, decidin
 
 # Code comments
 
-Owns when an explanatory comment belongs in code and how a TODO is written. Documentation of exported items follows each language's own code-style convention.
+Owns when an explanatory comment belongs in code and how a TODO is written. Documentation of exported items follows each language's code-style convention.
 
-- Write a comment only for a legacy trap or a non-obvious intent you can name in one specific sentence, such as a storage constraint, a concurrency guard or a serialisation quirk. Re-read every comment you added before calling a change done.
-- Let names, types and the diff carry what they already say: no comment repeating a name, explaining what the code does not do, defending an unquestioned choice, describing past behaviour, restating a documented convention or explaining a redo after review.
+- Comment only a legacy trap or non-obvious intent you can state in one specific sentence, such as a storage constraint, a concurrency guard or a serialisation quirk. Re-read every comment you added before calling a change done.
+- Leave to names, types and the diff what they already say: cut a comment that repeats a name, says what the code does not do, defends an unquestioned choice, describes past behaviour, restates a documented convention or explains a redo after review.
 - Put intent in a name first: a magic string becomes a named constant, a repeated check a method or property of the value, a repeated mapping one function.
-- Write a TODO only when the comment implies future work. A deferred deliverable is `TODO(<work item reference>)`; a deferred decision waiting on someone else is a plain `TODO:`.
-- In review, flag and cut every comment that fails these tests first.
-
-```text
-// An order holds one active reservation        above `struct ReservationAlreadyExists`: cut, the name says it.
-// TODO(PAY-123): publish the refund event       a deferred deliverable.
-// TODO: palette pending product sign-off        a deferred decision, no item.
-```
+- Write a TODO only when the comment implies future work: `TODO(<work item reference>)` for a deferred deliverable, a plain `TODO:` for a decision waiting on someone else.
 
 ## Check
 
-For code you wrote or are reviewing, name the specific trap each comment records, and cut each one that fails.
+For code you wrote or are reviewing, name the specific trap each comment records, and cut each that fails these rules.
