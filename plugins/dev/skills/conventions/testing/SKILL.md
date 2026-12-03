@@ -5,7 +5,7 @@ description: Use when deciding which tests to write, what a test asserts or whet
 
 # Testing
 
-Owns which tests to write: the behaviour each covers, its tier, what it asserts and when it uses a double. Each language's testing convention, such as `python:testing`, owns layout, names, fixtures and how doubles are built; [verification](../verification/SKILL.md) owns where checks run and failing tests; [delivery](../delivery/SKILL.md) owns a defect's regression test.
+Owns which tests to write: each test's behaviour, tier, assertions and doubles. A language's testing convention, such as `python:testing`, owns layout, names, fixtures and how doubles are built; [verification](../verification/SKILL.md), where checks run and failing tests; [delivery](../delivery/SKILL.md), a defect's regression test.
 
 - Test each behaviour once, through the interface its callers use, reaching a private helper through its public callers. Name the test after the behaviour.
 - Unit-test logic with many cases of its own, such as a calculation, validator, decision table or state transition, in memory with no database, network, host or container. Integration-test code that connects things, such as a handler, service, repository, adapter or wiring, through its real entry point against real infrastructure reset between tests. When unsure, write the integration test. Run the focused tests locally; CI runs the integration tier on the PR head.
