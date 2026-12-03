@@ -32,8 +32,8 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, the c
   The host's built-in code review alone, or a reviewer you brief yourself, does not count. Why: the built-in
   review skips the selected conventions and your own brief covers only what you thought of, so a pull request
   is called ready with defects still in it. Source: Tommy, 2026-12-01.
-- Each head gets one review. Where TJentic runs, `tj review` is that review: it runs the repository's chosen
-  procedure, `dev:review` included, so never run the procedure again beside it. Why: on 3 December 2026 every
+- Each head gets one review. Where the harness running the agent has a review command, that is the review: it
+  runs the repository's chosen procedure, `dev:review` included, so never run the procedure again beside it. Why: on 3 December 2026 every
   round of one pull request ran both, doubling the cost of each round for nothing. Source: Tommy, 2026-12-03.
 - Merge only with the authority the user or repository grants, and never bypass a ruleset or required check.
   Bind the merge to the reviewed head with `--match-head-commit`, using the repository's merge method. Why:
