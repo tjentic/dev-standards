@@ -30,6 +30,9 @@ subject. A project's own instructions and explicit exceptions take precedence.
 | [`dev:work-items`](plugins/dev/skills/conventions/work-items/SKILL.md) | Tracker selection, creating and resolving items |
 | [`dev:comments`](plugins/dev/skills/conventions/comments/SKILL.md) | When a code comment earns its place, and how a TODO is written |
 | [`dev:logging`](plugins/dev/skills/conventions/logging/SKILL.md) | What is logged, and where routine detail goes instead |
+| [`dev:adopting-conventions`](plugins/dev/skills/tasks/adopting-conventions/SKILL.md) | Task: proposing, adopting or changing a shared convention, and resolving it against a project's instructions |
+| [`dev:review`](plugins/dev/skills/tasks/review/SKILL.md) | Task: reviewing a change with the host's native reviewer and the target's conventions |
+| [`dev:respond-comments`](plugins/dev/skills/tasks/respond-comments/SKILL.md) | Task: drafting replies to reviewers on your own pull request |
 
 GitHub conventions live in [github-standards](https://github.com/tjentic/github-standards):
 the `github` plugin for `gh`, issues, reviews and comments, and the `github-actions` plugin
