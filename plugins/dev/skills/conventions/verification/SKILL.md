@@ -7,12 +7,12 @@ description: Use before pushing, while waiting on CI, or after a red run, to cho
 
 Owns which checks run locally and which in CI, waiting on CI, and handling a red run.
 
-- Locally, run the repository's defined checks, the smallest build covering every consumer of the change and focused tests for the changed behavior; a changed signature is covered by building its callers. Full matrices, integration, end-to-end and supported-platform runs belong to CI on the exact PR head. Run a path no cheaper check executes once locally when the environment exists.
-- Verify a user-facing change through its real entry point, such as the installed command or a visible browser; a running server, HTTP 200 or a passing headless fixture does not prove what the user sees.
-- Wait on CI through one watcher per PR or run that notifies on completion, and read the forge once each time it wakes.
-- On a red CI run, read the remote log first, reproduce only the failing scope, fix it, run its focused regression and push once.
-- Fix a failing test at its root cause wherever it lives; a timeout change needs a diagnosis you can state. A test that was never discovered, or a build that produced no result, is not a red run.
-- Before fixing a suspected flake, read conclusions per job, because a skipped job leaves its workflow green. Find the last genuine pass in CI history, never a local log, and compare it with the failure: step durations against fixed budgets, build configuration, how the suite is invoked and `git log -S` on the failing names. Classify it before fixing, and after the fix state the margin it buys.
+- Locally, run the repository's checks, the smallest build covering every consumer of the change, a changed signature's callers included, and focused tests for the changed behaviour. Leave full matrices, integration, end-to-end and supported-platform runs to CI on the exact PR head. Run once locally a path no cheaper check executes, where its environment exists.
+- Verify a user-facing change through its real entry point, such as the installed command or a visible browser.
+- Wait on CI with one watcher per PR or run that notifies on completion, reading the forge once each time it wakes.
+- On a red run, read the remote log first, reproduce only the failing scope, fix it, run its focused regression and push once.
+- Fix a failing test at its root cause wherever it lives, and change a timeout only with a diagnosis you can state. A test never discovered, or a build with no result, is not a red run.
+- For a suspected flake, read each job's conclusion, since a skipped job leaves its workflow green. Compare the failure with the last genuine pass in CI history: step durations against fixed budgets, build configuration, how the suite is invoked and `git log -S` on the failing names. Classify it, fix its target and state the margin the fix buys.
 
 | Class | Signature | Fix target |
 | --- | --- | --- |
@@ -26,4 +26,4 @@ gh api "repos/{owner}/{repo}/actions/runs/<run-id>/jobs" --jq '[.jobs[] | .concl
 
 ## Check
 
-Before pushing, while waiting on CI or after a red run, choose which checks run where.
+Check that local checks cover the change's consumers, CI runs the rest on the exact head, and each red run is fixed at its classified cause.
