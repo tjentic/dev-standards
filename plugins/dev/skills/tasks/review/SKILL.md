@@ -1,9 +1,11 @@
 ---
 name: review
-description: Use before a pull request is called ready, marked ready, sent to a person for review or merged, and to review a PR, commit range, commit, or working change. Runs the current host's native reviewer with the target checkout's adopted conventions and returns one set of actionable findings within the requested scope.
+description: Use before a pull request is called ready, marked ready, sent to a person for review or merged, to review a PR, commit range, commit, or working change, and to fix review findings and get the change reviewed again. Runs the current host's native reviewer with the target checkout's adopted conventions and returns one set of actionable findings within the requested scope.
 ---
 
 # Review a change
+
+## Running the review
 
 Resolve the requested checkout, comparison and path limits. For a PR, use its
 actual base and head and freeze their merge base and head as full commit IDs.
@@ -11,7 +13,7 @@ For an explicit two-endpoint diff, preserve both endpoints. For working changes,
 record the staged, unstaged and relevant untracked files. Read the contributor
 instructions governing the affected paths. Keep review read-only.
 
-## Run the native reviewer
+### Run the native reviewer
 
 The calling skill dispatches one native pass. Inside an existing native review
 (`codex review` or Claude's built-in `code-review`), examine the supplied
@@ -45,7 +47,7 @@ candidate moves, or the runner cannot honor the requested comparison, report
 the specific gap. Continue the read-only assessment over the requested diff
 and identify any checks the parent performed.
 
-## Apply the target's conventions
+### Apply the target's conventions
 
 Use Python 3.12+ to run the installed [resolver](../../../scripts/conventions.py)
 with the reviewing host and a directory containing the changed paths. Repeat
@@ -70,7 +72,37 @@ review and needs no supplemental pass.
 For convention findings and for verifying native findings, trace the changed
 behavior through callers, including across languages. Use a focused reproduction
 or an applicable project check. Combine both sources, retaining each demonstrated
-in-scope defect once. Report and rate each finding as the
-[review findings convention](../../conventions/review-findings/SKILL.md)
-requires. Finish with the comparison and paths, native reviewer
-outcome, conventions applied, checks actually run and any coverage gaps.
+in-scope defect once. Report each finding with its file and line, the condition that triggers it, its
+consequence, and the convention it breaks or the failure it demonstrates. A
+triggering condition names the real caller, input or upstream contract that
+produces it. Drop a finding about a case nothing produces, and add no code to
+handle it. Why: handling for a case nothing produces is code no caller needs,
+and it stays to be maintained until someone removes it. Source: Tommy,
+2026-12-01.
+
+Rate each finding `CRITICAL`, an immediately exploitable security, data-loss or
+catastrophic availability defect; `HIGH`, a likely correctness, security or
+boundary failure with material impact; `MEDIUM`, a concrete defect with limited
+impact; or `LOW`, a concrete rule violation with small impact.
+
+Finish with the comparison and paths, native reviewer outcome, conventions
+applied, checks actually run and any coverage gaps.
+
+## Acting on findings
+
+- Fix each finding on the reviewed branch, with a test that fails before the fix
+  and passes after it where the defect is testable. Source: Tommy, 2026-12-03.
+- Move a finding elsewhere only when it pre-existed and the change does not
+  worsen it, and record it in the project's tracker with a resolution condition
+  as [`dev:work-items`](../../conventions/work-items/SKILL.md) says. Source:
+  Tommy, 2026-12-03.
+- After fixing, review the whole change again at its new head, from its merge
+  base, before it merges. Why: a fix reviewed alone can break what it touches,
+  and only a review of the final head covers what merges. Source: Tommy,
+  2026-12-02.
+
+```text
+Review 3f1c2a9..8e04d17: HIGH src/export.py:41, a title containing a comma splits the CSV row.
+Fix: write rows through csv.writer; test_export_quotes_commas fails before, passes after.
+Next review: 3f1c2a9..c91b5e2, the whole change at the new head.
+```

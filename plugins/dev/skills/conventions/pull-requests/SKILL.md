@@ -26,8 +26,7 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, the c
   [verification](../verification/SKILL.md) describes. Source: TJ Agents PR procedure.
 - Before you call a pull request ready, mark it ready, ask a person to review it or merge it, have its
   exact head covered by a [`dev:review`](../../tasks/review/SKILL.md) you ran yourself, and resolve the
-  findings as [review findings](../review-findings/SKILL.md) says. After fixes, run `dev:review` again on the
-  whole change at its new head. Where you may not fix a finding, such as when asked only to merge, report it and do not
+  findings as it says, which includes reviewing the whole change again after fixes. Where you may not fix a finding, such as when asked only to merge, report it and do not
   take the step. Opening a pull request that is not a draft marks it ready, and arming auto-merge merges it.
   The host's built-in code review alone, or a reviewer you brief yourself, does not count. Why: the built-in
   review skips the selected conventions and your own brief covers only what you thought of, so a pull request
@@ -53,7 +52,7 @@ Owns opening and describing a PR, its scope, when it is ready, landing it, the c
   a branch you created, and you leave the rest alone. When you cannot tell whose one is, ask the user.
   Land each whose checks pass and that waits on nothing, once its head meets the `dev:review` rule above,
   under the merge authority above and bound to that head. Run the review if the head has none and resolve
-  its findings as [review findings](../review-findings/SKILL.md) says; where you may not fix them, report them and do not
+  its findings as `dev:review` says; where you may not fix them, report them and do not
   merge. Where you lack merge authority, ask the user to merge it. For one that waits on the user's
   decision, ask once, plainly, at the top of your reply, never inside a list of other items. Never leave a
   pull request in draft waiting on a decision the user has already given: a rule or choice they stated in
