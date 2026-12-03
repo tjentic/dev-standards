@@ -11,10 +11,7 @@ Resolve the requested checkout, comparison and path limits. For a PR, use its
 actual base and head and freeze their merge base and head as full commit IDs.
 For an explicit two-endpoint diff, preserve both endpoints. For working changes,
 record the staged, unstaged and relevant untracked files. Read the contributor
-instructions governing the affected paths. Keep review read-only. A review covers one fixed candidate: the full base and
-head commit IDs and the diff between them. Later commits belong to a later pass,
-and a head whose tree matches an already reviewed head counts as reviewed.
-Source: TJ Agents review lifecycle.
+instructions governing the affected paths. Keep review read-only.
 
 ### Run the native reviewer
 
@@ -75,36 +72,30 @@ review and needs no supplemental pass.
 For convention findings and for verifying native findings, trace the changed
 behavior through callers, including across languages. Use a focused reproduction
 or an applicable project check. Combine both sources, retaining each demonstrated
-in-scope defect once. Report each finding with its file and line, triggering condition, consequence,
-and the convention it breaks or the failure it demonstrates. A triggering
-condition names the real caller, input or upstream contract that produces it.
-Drop preferences, issues CI already reports, cases nothing produces, and
-pre-existing defects the change neither exposes nor worsens. Why: handling for a
-case nothing produces is code no caller needs, and it stays to be maintained
-until someone removes it. Source: TJ Agents review utility; Tommy, 2026-12-01.
+in-scope defect once. Report each finding with its file and line, the condition that triggers it, its
+consequence, and the convention it breaks or the failure it demonstrates. A
+triggering condition names the real caller, input or upstream contract that
+produces it. Drop a finding about a case nothing produces, and add no code to
+handle it. Why: handling for a case nothing produces is code no caller needs,
+and it stays to be maintained until someone removes it. Source: Tommy,
+2026-12-01.
 
 Rate each finding `CRITICAL`, an immediately exploitable security, data-loss or
 catastrophic availability defect; `HIGH`, a likely correctness, security or
 boundary failure with material impact; `MEDIUM`, a concrete defect with limited
-impact; or `LOW`, a concrete rule violation with small impact. Every severity is
-actionable, and confidence is reported separately. Source: TJ Agents review
-lifecycle.
+impact; or `LOW`, a concrete rule violation with small impact.
 
 Finish with the comparison and paths, native reviewer outcome, conventions
 applied, checks actually run and any coverage gaps.
 
 ## Acting on findings
 
-A review-only request ends at the findings. Fix them only when the user asks or
-the implementing work covers it. Source: TJ Agents review-fix workflow.
-
-- Fix each finding on the reviewed branch, one finding or tightly coupled group
-  at a time, with a test that fails before the fix and passes after it where the
-  defect is testable. Keep each finding's text and severity and record its
-  disposition with the evidence.
+- Fix each finding on the reviewed branch, with a test that fails before the fix
+  and passes after it where the defect is testable. Source: Tommy, 2026-12-03.
 - Move a finding elsewhere only when it pre-existed and the change does not
-  worsen it, and record it in the project's tracker with a resolution condition.
-  Source: TJ Agents review lifecycle and review-fix workflow.
+  worsen it, and record it in the project's tracker with a resolution condition
+  as [`dev:work-items`](../../conventions/work-items/SKILL.md) says. Source:
+  Tommy, 2026-12-03.
 - After fixing, review the whole change again at its new head, from its merge
   base, before it merges. Why: a fix reviewed alone can break what it touches,
   and only a review of the final head covers what merges. Source: Tommy,
