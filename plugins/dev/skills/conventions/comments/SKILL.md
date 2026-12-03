@@ -5,7 +5,7 @@ description: Use when writing or reviewing explanatory comments in code, decidin
 
 # Code comments
 
-Owns when an explanatory comment belongs in code and how a TODO is written. Documentation of exported items follows each language's code-style convention.
+Owns explanatory code comments and TODOs. Each language's code-style convention owns documentation of exported items.
 
 - Comment only a legacy trap or non-obvious intent you can state in one specific sentence, such as a storage constraint, a concurrency guard or a serialisation quirk. Re-read every comment you added before calling a change done.
 - Leave to names, types and the diff what they already say: cut a comment that repeats a name, says what the code does not do, defends an unquestioned choice, describes past behaviour, restates a documented convention or explains a redo after review.
