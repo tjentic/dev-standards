@@ -21,3 +21,9 @@ gh pr list --state open --author @me --search export --json number,headRefName,t
 git branch -r --no-merged "origin/$default" --list '*export*'
 git worktree add -b feature/csv-export .worktrees/csv-export "origin/$default"   # only when neither search found the work
 ```
+
+## Check
+
+Check that the work continues an existing branch or PR where one covers it, that a new branch starts from the
+freshly fetched default branch and is named `<type>/<kebab-name>` in lowercase, that its worktree is under
+`.worktrees/` inside the clone, and that only provably dead branches are deleted.
