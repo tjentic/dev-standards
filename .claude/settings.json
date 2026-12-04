@@ -11,6 +11,7 @@
     "python@tjentic": true,
     "personal@tjentic": true,
     "design@tjentic": true,
-    "template@tjentic": true
+    "template@tjentic": true,
+    "documentation@tjentic": true
   }
 }
