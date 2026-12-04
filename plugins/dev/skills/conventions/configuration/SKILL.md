@@ -1,6 +1,6 @@
 ---
 name: configuration
-description: Use when adding, renaming, moving or removing a command-line tool's setting, writing or reviewing code that reads its settings files, or deciding where a setting lives and what happens when it is missing or invalid.
+description: Use when adding, renaming, moving, retyping or removing a command-line tool's setting, changing its default, editing or reviewing its settings files or the code that reads them, or deciding where a setting lives and what happens when it is missing or invalid.
 ---
 
 # Configuration
@@ -70,4 +70,4 @@ tool: .tool/config.toml:4: review-documents was replaced by review.documents
 
 ## Check
 
-Check that each setting sits in its area's table in the one `config.toml` of a scope its documentation allows, with a gate only in the project file; names are kebab-case except those people chose or another tool fixed; each default is in code and the key's documentation; a rename was one cutover with the old name refused; and the reader refuses unknown and invalid values naming the file, key and fix.
+Check that each setting sits in its area's table in the one `config.toml` of a scope its documentation allows, with a gate only in the project file, strictest by default and read at the target branch's tip by an installed reader; names are kebab-case except those people chose or another tool fixed; each default is in code and the key's documentation; a rename was one cutover with the old name refused; and the reader refuses unknown and invalid values naming the file, key and fix.
