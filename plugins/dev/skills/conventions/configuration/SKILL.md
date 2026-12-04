@@ -21,7 +21,7 @@ Owns a command-line tool's own settings files: their format, where each scope's 
 
 - Put what every contributor shares in the project file, one person's preference in the user file and a choice for one clone in the clone file. Each key's documentation names the scopes that may set it; setting it in another is an error.
 - Set a gate, what decides whether a pull request may merge or which review it gets, only in the project file, with its strictest value as its default. Read it at the current tip of the pull request's target branch with an installed reader, never one built from the change. When that reader refuses the base's file, the gate fails closed until the reader is upgraded or a person merges the pull request that updates the file. Read other project settings from the working tree.
-- Where several scopes set a key, the more specific wins: clone, project, user, then the default. Merge scopes key by key; a value, a list or a named entry replaces whole. Name a list that adds to the scopes' lists after it with `extra-` (`extra-paths` beside `paths`); every scope's `extra-` entries are added. Give an optional key more than one scope may set a default that can be written, and check required keys after merging.
+- Where several scopes set a key, the more specific wins: clone, project, user, then the default. Merge scopes key by key; a value, a list or a named entry replaces whole. An `extra-` list adds to the list it names: `extra-paths` adds to `paths`, and every scope's `extra-paths` entries are added. Give an optional key more than one scope may set a default that can be written, and check required keys after merging.
 - A flag overrides a setting other than a gate for one run. Environment variables carry only folder locations and credentials.
 
 ### Tables and names
@@ -47,7 +47,7 @@ Owns a command-line tool's own settings files: their format, where each scope's 
 ### Validation and errors
 
 - Parse strictly into typed settings: an unknown table or key, a wrong type or an invalid value is an error.
-- Read and validate every settings file a command needs before it acts. Help, version and update read none. A settings check reads every file and reports each error.
+- Read and validate every settings file a command needs before it acts. Help, version and update read none. A settings check reads every file and reports each error; CI runs it, with the change's own reader, on a pull request that changes the project file.
 - Name in an error the file, the key in dotted form (`review.documents`), the line where the parser gives one, the problem and the fix, such as the allowed values or the replacement. Say in an unknown key's error that a newer version may know it. Exit non-zero.
 - Have a second reader, such as a CI script, ask the owning program for the validated value. Where it can't, it checks each table it reads as strictly as the owner, fails closed on a gate, and a test runs both readers over the same files. The owner's documentation lists it.
 
