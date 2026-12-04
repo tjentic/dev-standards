@@ -33,8 +33,9 @@ in `tjentic/marketplace`; this repository publishes no marketplace of its own.
 
 ## Contributing to this repository
 
-This repository contains Python. Its project settings select
-`python@tjentic` for Claude Code and Codex. Install the Python plugin
-in the host you use, then start a fresh session in this checkout. A consumer
+This repository contains Python and Markdown skills. Its project settings select
+`python`, `documentation`, `design`, `personal` and `template` from `@tjentic` for
+Claude Code and Codex. Install them in the host you use, then start a fresh
+session in this checkout. A consumer
 installing `dev` chooses its own contributor plugins.
 [Python plugin setup](https://github.com/tjentic/python-standards#load-the-conventions-in-an-agent-session)
