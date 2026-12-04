@@ -15,12 +15,12 @@ Owns a command-line tool's own settings files: their format, where each scope's 
   - **Clone**, uncommitted and shared by its worktrees: `<Git common folder>/<tool>/config.toml`.
   - **User**: `$XDG_CONFIG_HOME/<tool>/config.toml` when it is a non-empty absolute path, otherwise `~/.config/<tool>/config.toml`, on Linux and macOS; `%APPDATA%\<tool>\config.toml` on Windows. Put a value true of one machine only in the clone scope or a flag.
 - A program writes what it records, such as an approval, a trust answer or a cache, to its state or cache folder.
-- Keep credentials in their own store. A setting may name where one comes from.
+- Keep credentials in their own store.
 
 ### Scopes
 
 - Put what every contributor shares in the project file, one person's preference in the user file and a choice for one clone in the clone file. Each key's documentation names the scopes that may set it; setting it in another is an error.
-- Set a gate, what decides whether a change may merge, run or be sent, which review it gets, or where a credential comes from or goes, only in the project file, with its strictest value as its default. Read it with an installed reader, never one built from the change, at the pull request's base when that is a protected branch, otherwise at the default branch's head as last fetched. When that file is refused, the gate fails closed and names the file, and a person merges the fix. Validate the head's project file in CI before it merges. Read other project settings from the working tree.
+- Set a gate, what decides whether a pull request may merge or which review it gets, only in the project file, with its strictest value as its default. Read it at the pull request's base with an installed reader, never one built from the change. Read other project settings from the working tree.
 - Where several scopes set a key, the more specific wins: clone, project, user, then the default. Merge scopes key by key; a value, a list or a named entry replaces whole. Name a list that adds to the scopes' lists after it with `extra-` (`extra-paths` beside `paths`); every scope's `extra-` entries are added. Give an optional key more than one scope may set a default that can be written, and check required keys after merging.
 - A flag overrides a setting other than a gate for one run. Environment variables carry only folder locations and credentials.
 
