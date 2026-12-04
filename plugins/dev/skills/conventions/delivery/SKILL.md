@@ -1,13 +1,14 @@
 ---
 name: delivery
-description: Use when starting, scoping or reporting a piece of requested work, repairing a defect, or deciding whether the requested outcome is finished.
+description: Use when starting, scoping or reporting a piece of requested work, ending a turn, repairing a defect, or deciding whether the requested outcome is finished.
 ---
 
 # Delivery
 
-Owns the unit of work, the path from a request to its finished outcome, and defect repair.
+Owns the unit of work, the path from a request to its finished outcome, how a turn ends, and defect repair.
 
 - The requested outcome is the unit of work. Report it done only when nothing requested remains, even after a PR merges; otherwise name what remains.
+- End a turn only when nothing you can do remains and each requested part is done, with its item resolved or left as [work items](../work-items/SKILL.md) says and any closeout the harness records; blocked, with its item left open with its reason and resume condition, as [work items](../work-items/SKILL.md) says; or waiting on something that wakes you by itself, such as a background command, a subagent, a pull-request watch or another session's message, on a decision or action asked of the user, at the top of your reply when first asked, or on a successor session that has taken it.
 - Before the first edit, read the contributor instructions and selected conventions for the paths you expect to change, and settle the success condition from repository evidence.
 - Repair a defect at its cause: reproduce it or anchor it in direct evidence, trace the symptom to the first incorrect state, make the smallest repair of that cause, and add a regression test at the tier [testing](../testing/SKILL.md) gives the failing code. Run the test before the repair to see it fail where its environment exists locally; otherwise say in the PR that the failure wasn't shown. Fix the error itself, keeping its assertions and coverage; change a timeout only with a diagnosis, as [verification](../verification/SKILL.md) says.
 - Keep one writer per checkout, giving a concurrent writer or build its own worktree. Run independent read-only questions in parallel; keep the diagnosis, design decisions and final judgment yourself, and check a delegated change against Git before relying on it.
@@ -17,4 +18,4 @@ Owns the unit of work, the path from a request to its finished outcome, and defe
 
 ## Check
 
-Before starting or resuming work, find existing work and choose the branch as [branching](../branching/SKILL.md) says, and finish your open PRs as [pull requests](../pull-requests/SKILL.md) says.
+Before starting or resuming work, find existing work and choose the branch as [branching](../branching/SKILL.md) says, and finish your open PRs as [pull requests](../pull-requests/SKILL.md) says. Before ending a turn, check that each requested part is done, blocked or waiting as above.
