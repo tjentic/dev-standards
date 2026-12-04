@@ -7,7 +7,7 @@ description: Use before pushing, while waiting on CI, or after a red run, to cho
 
 Owns which checks run locally and which in CI, waiting on CI, and handling a red run.
 
-- Before pushing, run locally only what covers the change: format and lint on the changed files, the smallest build covering every consumer of the change, a changed signature's callers included, and focused tests for the changed behaviour. Leave the full suite, matrices, integration, end-to-end and supported-platform runs to CI on the exact PR head. Run once locally a path no cheaper check executes, where its environment exists.
+- Before pushing, run locally only what covers the change: the format, lint, type and other fast checks CI runs, on the changed files, the smallest build covering every consumer of the change, a changed signature's callers included, and focused tests for the changed behaviour. Leave the full suite, matrices, integration, end-to-end and supported-platform runs to CI on the exact PR head, and run locally only what CI won't run on that head. Run once locally a path no cheaper check executes, where its environment exists.
 - Verify a user-facing change through its real entry point, such as the installed command or a visible browser.
 - Wait on CI with one watcher per PR or run that notifies on completion, reading the forge once each time it wakes.
 - On a red run, read the remote log first, reproduce only the failing scope, fix it, run its focused regression and push once.
