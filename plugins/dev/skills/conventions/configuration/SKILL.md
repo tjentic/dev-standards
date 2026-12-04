@@ -1,11 +1,11 @@
 ---
 name: configuration
-description: Use when adding, renaming, moving or removing a setting, writing or reviewing code that reads a settings file, or deciding where a setting lives and what happens when it is missing or invalid.
+description: Use when adding, renaming, moving or removing a command-line tool's setting, writing or reviewing code that reads its settings files, or deciding where a setting lives and what happens when it is missing or invalid.
 ---
 
 # Configuration
 
-Owns a program's own settings files: their format, where each scope's file lives, how tables nest, the shape of keys and values, defaults, precedence, changing a key and validation.
+Owns a command-line tool's own settings files: their format, where each scope's file lives, how tables nest, the shape of keys and values, defaults, precedence, changing a key and validation.
 
 ### Files
 
@@ -14,14 +14,14 @@ Owns a program's own settings files: their format, where each scope's file lives
   - **Project**, committed: `<repository root>/.<tool>/config.toml`.
   - **Clone**, uncommitted and shared by its worktrees: `<Git common folder>/<tool>/config.toml`.
   - **User**: `$XDG_CONFIG_HOME/<tool>/config.toml` when it is a non-empty absolute path, otherwise `~/.config/<tool>/config.toml`, on Linux and macOS; `%APPDATA%\<tool>\config.toml` on Windows. Put a value true of one machine only in the clone scope or a flag.
-- A program writes what it records, such as an approval, a trust answer or a cache, to its state or cache folder, and never to a settings file.
+- A program writes what it records, such as an approval, a trust answer or a cache, to its state or cache folder.
 - Keep credentials in their own store. A setting may name where one comes from.
 
 ### Scopes
 
 - Put what every contributor shares in the project file, one person's preference in the user file and a choice for one clone in the clone file. Each key's documentation names the scopes that may set it; setting it in another is an error.
-- Set a gate, what decides whether a change may merge, run or be sent or which review it gets, only in the project file, with its strictest value as its default. Read it at the pull request's base, otherwise at the default branch's head as last fetched, with the reader released from that revision. No flag, clone or user setting overrides it. Read other project settings from the working tree.
-- Where several scopes set a key, the more specific wins: clone, project, user, then the default. Merge scopes key by key; a value, a list included, replaces whole. Name a list that adds to a less specific scope's list `extra`. Give a key more than one scope may set a default that can be written, and check required keys after merging.
+- Set a gate, what decides whether a change may merge, run or be sent or which review it gets, only in the project file, with its strictest value as its default. Read it at the pull request's base, otherwise at the default branch's head as last fetched, with an installed reader, never one built from the change. Read other project settings from the working tree.
+- Where several scopes set a key, the more specific wins: clone, project, user, then the default. Merge scopes key by key; a value, a list or a named entry replaces whole. Name a list that adds to a less specific scope's list after it with `extra-` (`extra-paths` beside `paths`). Give an optional key more than one scope may set a default that can be written, and check required keys after merging.
 - A flag overrides a setting other than a gate for one run. Environment variables carry only folder locations and credentials.
 
 ### Tables and names
@@ -35,8 +35,8 @@ Owns a program's own settings files: their format, where each scope's file lives
 
 ### Defaults
 
-- Keep each default in code, in one place, and in the key's documentation. A program writes no default into a file.
-- Treat a missing file, an empty table and a missing key as the default. A key with no safe default is required. A missing key takes another key's value only where its documentation says so; `""`, `"default"` and `"auto"` are never values.
+- Keep each default in code, in one place, and in the key's documentation.
+- Treat a missing file, an empty table and a missing key as the default. A key with no safe default is required. A missing key takes another key's value only where its documentation says so. Leave a key out to mean unset.
 - Name a changed default in the release notes.
 
 ### Changing a key
@@ -70,4 +70,4 @@ tool: .tool/config.toml:4: review-documents was replaced by review.documents
 
 ## Check
 
-Check that each setting sits in its area's table in the one `config.toml` of a scope its documentation allows, with a gate only in the project file; names are kebab-case; each default is in code and the key's documentation, never in a file; a rename was one cutover with the old name refused; and the reader refuses unknown and invalid values naming the file, key and fix.
+Check that each setting sits in its area's table in the one `config.toml` of a scope its documentation allows, with a gate only in the project file; names are kebab-case except those people chose or another tool fixed; each default is in code and the key's documentation; a rename was one cutover with the old name refused; and the reader refuses unknown and invalid values naming the file, key and fix.
