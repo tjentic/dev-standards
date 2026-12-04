@@ -1,14 +1,14 @@
 ---
 name: delivery
-description: Use when starting, scoping or reporting a piece of requested work, repairing a defect, or deciding whether the requested outcome is finished.
+description: Use when starting, scoping or reporting a piece of requested work, ending a turn, repairing a defect, or deciding whether the requested outcome is finished.
 ---
 
 # Delivery
 
-Owns the unit of work, the path from a request to its finished outcome, and defect repair.
+Owns the unit of work, the path from a request to its finished outcome, how a turn ends, and defect repair.
 
 - The requested outcome is the unit of work. Report it done only when nothing requested remains, even after a PR merges; otherwise name what remains.
-- End a turn only once the work is done and its item closed, with any closeout the harness records; while something that wakes you by itself is pending, such as a background command, a subagent, a pull-request watch or another session's message; asking the user one decision at the top of your reply; or after handing the work to a successor session.
+- End a turn only when nothing requested remains and its item is resolved as [work items](../work-items/SKILL.md) says, with any closeout the harness records; when all remaining work waits on something that wakes you by itself, such as a background command, a subagent, a pull-request watch or another session's message; when asking the user one decision, such as how to clear a blocker, at the top of your reply; or once a successor session has taken the work.
 - Before the first edit, read the contributor instructions and selected conventions for the paths you expect to change, and settle the success condition from repository evidence.
 - Repair a defect at its cause: reproduce it or anchor it in direct evidence, trace the symptom to the first incorrect state, make the smallest repair of that cause, and add a regression test at the tier [testing](../testing/SKILL.md) gives the failing code. Run the test before the repair to see it fail where its environment exists locally; otherwise say in the PR that the failure wasn't shown. Fix the error itself, keeping its assertions and coverage; change a timeout only with a diagnosis, as [verification](../verification/SKILL.md) says.
 - Keep one writer per checkout, giving a concurrent writer or build its own worktree. Run independent read-only questions in parallel; keep the diagnosis, design decisions and final judgment yourself, and check a delegated change against Git before relying on it.
