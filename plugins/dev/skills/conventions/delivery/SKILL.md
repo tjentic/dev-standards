@@ -8,6 +8,7 @@ description: Use when starting, scoping or reporting a piece of requested work, 
 Owns the unit of work, the path from a request to its finished outcome, and defect repair.
 
 - The requested outcome is the unit of work. Report it done only when nothing requested remains, even after a PR merges; otherwise name what remains.
+- End a turn only once the work is done and its item closed, with any closeout the harness records; while something that wakes you by itself is pending, such as a background command, a subagent, a pull-request watch or another session's message; asking the user one decision at the top of your reply; or after handing the work to a successor session.
 - Before the first edit, read the contributor instructions and selected conventions for the paths you expect to change, and settle the success condition from repository evidence.
 - Repair a defect at its cause: reproduce it or anchor it in direct evidence, trace the symptom to the first incorrect state, make the smallest repair of that cause, and add a regression test at the tier [testing](../testing/SKILL.md) gives the failing code. Run the test before the repair to see it fail where its environment exists locally; otherwise say in the PR that the failure wasn't shown. Fix the error itself, keeping its assertions and coverage; change a timeout only with a diagnosis, as [verification](../verification/SKILL.md) says.
 - Keep one writer per checkout, giving a concurrent writer or build its own worktree. Run independent read-only questions in parallel; keep the diagnosis, design decisions and final judgment yourself, and check a delegated change against Git before relying on it.
@@ -17,4 +18,4 @@ Owns the unit of work, the path from a request to its finished outcome, and defe
 
 ## Check
 
-Before starting or resuming work, find existing work and choose the branch as [branching](../branching/SKILL.md) says, and finish your open PRs as [pull requests](../pull-requests/SKILL.md) says.
+Before starting or resuming work, find existing work and choose the branch as [branching](../branching/SKILL.md) says, and finish your open PRs as [pull requests](../pull-requests/SKILL.md) says. Before ending a turn, check that it ends in one of the four states above.
