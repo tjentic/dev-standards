@@ -1,6 +1,6 @@
 ---
 name: pull-requests
-description: Use when opening, scoping, describing, readying, merging or cleaning up after a pull request, before asking a person to review one, when new work depends on an open one, or deciding whether a change belongs in one.
+description: Use when opening, scoping, describing, readying, merging or cleaning up after a pull request, before asking a person to review one, starting new work while you have other open ones, or deciding whether a change belongs in one.
 ---
 
 # Pull requests
@@ -11,8 +11,8 @@ Owns opening, scoping, describing, readying and landing a PR, cleanup after it m
 - Title it as a plain sentence of about 70 characters. The body gives why, then what by behaviour rather than commit, then what was verified and how, plus any decision, exclusion or gap that informs the reviewer. Link an accepted design under the why, and hold code whose design isn't accepted as `design:levels` says. Show a user-interface change in a screenshot or recording.
 - A PR does one whole thing, keeping together parts that only make sense together, such as a cost and the change that pays for it. Size a PR so one review covers it. Each PR builds, keeps exposed behaviour working and includes its tests, except as the cutover rule below allows. The project or user decides how many PRs an outcome takes.
 - When work needs an open PR, build on that PR's branch, based as [branching](../branching/SKILL.md) says, and open against it instead of waiting for it to merge. Keep at most two unmerged layers below the one being built.
-- Merge only into the default branch or the goal's integration branch, bottom-up, once the head contains its base's head. Never merge a layer into another layer's branch.
-- A PR into a cutover's integration branch may leave broken a behaviour that a later step of the same design rebuilds. The exposed-behaviour duty applies at the cutover.
+- Merge only into the default branch or the goal's integration branch, bottom-up, once the head contains its base's head. Never merge a PR whose base is another layer's branch: once the layer below merges, its PR is retargeted, and until then the layer takes the lower layer's updates by merging that branch in.
+- A PR into a cutover's integration branch may leave broken a behaviour that a later step of the same design rebuilds. Keep its tests, which that step makes pass. The exposed-behaviour duty applies at the cutover.
 - Cleanup rides along only in files the PR already changes. Before calling it ready, split out each file in `git diff --name-only <base>...HEAD` the change doesn't need.
 - Ask which branch an unrelated change belongs on, and wait for the answer, even when told to fix it urgently.
 - After opening, keep working and watch CI as [verification](../verification/SKILL.md) says.

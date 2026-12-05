@@ -12,7 +12,7 @@ Owns finding existing work, the branch base and name, and checkout reuse and cle
 - Name a branch `<type>/<kebab-name>` in lowercase, with the repository's existing types such as `feature/`, `fix/`, `refactor/`, `docs/` and `chore/`.
 - Create every worktree at `<repository root>/.worktrees/<name>`, with `/.worktrees/` in the clone's `.git/info/exclude`.
 - Reuse a checkout only once its work is preserved and no writer, build or session uses it, checking its branch and status first. A worktree takes agent guidance only from its own tracked checkout.
-- Delete only provably dead branches: a merged or closed PR's, or one whose commits `git cherry` shows upstream, since `git branch --merged` misses squash merges. Use `git branch -d`, and `-D` only after that content check. Keep branches a worktree holds or the repository names as persistent. Let the forge delete a merged branch, so PRs based on it are retargeted.
+- Delete only provably dead branches: a merged or closed PR's, or one whose commits `git cherry` shows upstream, since `git branch --merged` misses squash merges. Use `git branch -d`, and `-D` only after that content check. Keep branches a worktree holds or the repository names as persistent. Let the forge delete a merged branch, so PRs based on it are retargeted; where it doesn't, retarget them with `gh pr edit <number> --base <branch>` before deleting it.
 
 ```sh
 git fetch origin --prune --quiet
