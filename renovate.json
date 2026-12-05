@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>tjentic/renovate-config"]
+  "extends": ["github>tjentic/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Shipped scripts keep the Python 3.12 floor, and .python-version names the same minor as requires-python, so the pin moves only with it",
+      "matchManagers": ["pyenv"],
+      "enabled": false
+    }
+  ]
 }
