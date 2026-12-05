@@ -21,7 +21,7 @@ subject. A project's own instructions and explicit exceptions take precedence.
 
 | Skill | What it covers |
 | --- | --- |
-| [`dev:delivery`](plugins/dev/skills/conventions/delivery/SKILL.md) | The unit of work, defect repair, plans, no unrelated work mid-goal, reporting and how a turn ends |
+| [`dev:delivery`](plugins/dev/skills/conventions/delivery/SKILL.md) | The unit of work, defect repair, plans, weighing a proposed approach, no unrelated work mid-goal, reporting and how a turn ends |
 | [`dev:branching`](plugins/dev/skills/conventions/branching/SKILL.md) | Existing work, branch base and name, and cleanup |
 | [`dev:commits`](plugins/dev/skills/conventions/commits/SKILL.md) | Commit cadence, staging, messages and pushing |
 | [`dev:pull-requests`](plugins/dev/skills/conventions/pull-requests/SKILL.md) | Opening, scoping, describing and landing a PR, when it is ready, what one PR contains, when a goal may split into several, and finishing open PRs before new work |
