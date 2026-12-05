@@ -14,6 +14,7 @@ Owns the unit of work, the path from a request to its finished outcome, how a tu
 - Keep one writer per checkout, giving a concurrent writer or build its own worktree. Run independent read-only questions in parallel; keep the diagnosis, design decisions and final judgment yourself, and check a delegated change against Git before relying on it.
 - Split work too big for one PR into phases that each leave the tree building and passing, each with its own verification check. A phase that ships something a later phase consumes states its exact shape. Keep the checkpoint, next action and evidence of what passed and failed in the tracked plan, `plans/<name>/PLAN.md`, and delete it once the work is finished. Record each decision in the document that owns it, such as the design or the rule it changes.
 - Fix a wrong check, rule or shared tool in the repository that owns it, or report it to the user. For an ambiguous or silent rule, propose concrete wording and keep working under the existing rule.
+- While a requested goal is unfinished, start no unrelated work, such as triage, dependency updates or standards edits, unless the user asks.
 - Report what was verified and how, marking unavailable evidence unknown.
 
 ## Check
