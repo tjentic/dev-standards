@@ -1,2 +1,5 @@
 merge = "agents"
-review-documents = "documentation:review"
+
+# The procedure `tj review` follows for each kind of change, read from the base branch.
+[review]
+documents = "documentation:review"
