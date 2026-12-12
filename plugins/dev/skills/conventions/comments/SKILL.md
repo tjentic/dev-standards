@@ -1,6 +1,6 @@
 ---
 name: comments
-description: Use when writing or reviewing explanatory comments in code, deciding whether a comment earns its place, or writing a TODO.
+description: Use when writing, editing or reviewing a code comment or TODO in any language, or deciding whether a comment should stay.
 ---
 
 # Code comments

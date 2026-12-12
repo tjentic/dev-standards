@@ -1,6 +1,6 @@
 ---
 name: verification
-description: Use before pushing, while waiting on CI, or after a red run, to choose which checks run locally and which in CI and to handle failing tests and suspected flakes.
+description: Use when preparing to push, choosing which checks run locally and which in CI, running tests, linters or builds, waiting on CI, or handling a red run, failing test or suspected flake.
 ---
 
 # Verification
