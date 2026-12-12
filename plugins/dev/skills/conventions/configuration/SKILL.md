@@ -1,6 +1,6 @@
 ---
 name: configuration
-description: Use when adding, renaming, removing or changing the default of a command-line tool's setting, or editing its settings file or the code that loads it.
+description: Use when adding, renaming, moving, retyping or removing a command-line tool's setting or default, deciding where it lives or what happens when it is missing or invalid, or editing or reviewing its settings files or loader.
 ---
 
 # Configuration

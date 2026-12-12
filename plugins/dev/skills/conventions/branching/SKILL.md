@@ -1,6 +1,6 @@
 ---
 name: branching
-description: Use when creating, switching to, reusing or deleting a branch or worktree, or starting work that needs one, to find existing work and choose the base and name.
+description: Use when creating, switching to, updating, reusing or deleting a branch or worktree, or starting work that needs one, to find existing work and choose the base and name.
 ---
 
 # Branching
