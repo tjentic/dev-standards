@@ -34,7 +34,7 @@ in `tjentic/marketplace`; this repository publishes no marketplace of its own.
 ## Contributing to this repository
 
 This repository contains Python and Markdown skills. Its project settings select
-`python`, `documentation`, `design`, `personal` and `template` from `@tjentic` for
+`python`, `documentation`, `design`, `template`, `agent`, `dev` and `github` from `@tjentic` for
 Claude Code and Codex. Install them from the
 [tjentic marketplace](https://github.com/tjentic/marketplace) in the host you use,
 then start a fresh session in this checkout. A consumer installing `dev` chooses
