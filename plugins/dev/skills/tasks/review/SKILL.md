@@ -1,6 +1,6 @@
 ---
 name: review
-description: Use when reviewing a PR, commit range, commit or working change before calling it ready, marking it ready, requesting review or merging, and when fixing findings and reviewing again.
+description: Use when reviewing a PR, commit range, commit or working change before calling it ready, marking it ready, requesting review or merging, and when fixing findings and reviewing again, to apply the repository's adopted conventions.
 ---
 
 # Review a change
