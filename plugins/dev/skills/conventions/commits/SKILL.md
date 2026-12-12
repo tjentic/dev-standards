@@ -1,6 +1,6 @@
 ---
 name: commits
-description: Use when staging, committing or pushing, for commit cadence, what to stage, message style and when to push.
+description: Use when running git add, git commit or git push, writing a commit message, or deciding when to commit or push work.
 ---
 
 # Commits

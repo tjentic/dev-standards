@@ -1,6 +1,6 @@
 ---
 name: work-items
-description: Use when choosing a tracker, creating, linking or resolving a work item, or recording a problem noticed during other work.
+description: Use when creating, linking, updating or closing an issue or work item, choosing a tracker, or noting a problem found during other work.
 ---
 
 # Work items

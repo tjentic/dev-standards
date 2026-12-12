@@ -1,6 +1,6 @@
 ---
 name: respond-comments
-description: Use to draft replies to reviewers on the user's own pull request, whether acknowledging a change, answering a question, conceding, disagreeing or deferring.
+description: "Use when drafting replies to review comments on the user's own pull request: acknowledging a change, answering, conceding, disagreeing or deferring."
 ---
 
 # Respond to review comments

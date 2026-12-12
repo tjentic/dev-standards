@@ -1,6 +1,6 @@
 ---
 name: pull-requests
-description: Use when opening, scoping, describing, readying, merging or cleaning up after a pull request, before asking a person to review one or starting new work while you have open ones, or deciding whether a change belongs in one.
+description: Use when running gh pr create, edit, ready or merge, writing a PR title or body, scoping what a PR holds or cleaning up after a merge, and before starting new work while you have open PRs.
 ---
 
 # Pull requests

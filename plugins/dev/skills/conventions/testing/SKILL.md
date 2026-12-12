@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Use when deciding which tests to write, what a test asserts or whether it uses a mock, fake or stub, and when reviewing tests for ones that should be cut.
+description: "Use when writing, changing or reviewing tests in any language: what to test, what a test asserts, or whether it uses a mock, fake or stub."
 ---
 
 # Testing

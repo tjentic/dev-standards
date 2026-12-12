@@ -1,6 +1,6 @@
 ---
 name: logging
-description: Use when adding or reviewing log lines, choosing between a log, a metric and a trace attribute, or deciding what a high-volume path may emit.
+description: Use when adding, changing or reviewing a log line, logger call or log level in any language, or choosing between a log, a metric and a trace.
 ---
 
 # Logging

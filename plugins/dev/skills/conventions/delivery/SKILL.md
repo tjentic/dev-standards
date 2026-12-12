@@ -1,6 +1,6 @@
 ---
 name: delivery
-description: Use when starting, scoping or reporting a piece of requested work, ending a turn, repairing a defect, or deciding whether the requested outcome is finished.
+description: Use when starting, scoping or finishing requested work, fixing a bug, ending a turn or reporting what was done, to decide when the outcome is finished.
 ---
 
 # Delivery
