@@ -8,14 +8,14 @@ the commit it pins. The plugin provides the development conventions and
 **Claude Code**
 
 ```sh
-claude plugin marketplace add tjentic/marketplace
+claude plugin marketplace add tommystandards/marketplace
 claude plugin install dev@tjentic --scope local
 ```
 
 **Codex**
 
 ```sh
-codex plugin marketplace add tjentic/marketplace
+codex plugin marketplace add tommystandards/marketplace
 codex plugin add dev@tjentic
 ```
 
@@ -26,16 +26,16 @@ fresh session in the checkout.
 
 A project can select the plugin in both hosts' project files with
 `repo-standards apply . --select dev` from
-[plugin-template](https://github.com/tjentic/plugin-template). New plugins are
+[plugin-template](https://github.com/tommystandards/plugin-template). New plugins are
 registered in
-[`plugins.toml`](https://github.com/tjentic/marketplace/blob/main/plugins.toml)
-in `tjentic/marketplace`; this repository publishes no marketplace of its own.
+[`plugins.toml`](https://github.com/tommystandards/marketplace/blob/main/plugins.toml)
+in `tommystandards/marketplace`; this repository publishes no marketplace of its own.
 
 ## Contributing to this repository
 
 This repository contains Python and Markdown skills. Its project settings select
 `python`, `documentation`, `design`, `template`, `agent`, `dev` and `github` from `@tjentic` for
 Claude Code and Codex. Install them from the
-[tjentic marketplace](https://github.com/tjentic/marketplace) in the host you use,
+[tjentic marketplace](https://github.com/tommystandards/marketplace) in the host you use,
 then start a fresh session in this checkout. A consumer installing `dev` chooses
 its own contributor plugins.

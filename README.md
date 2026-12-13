@@ -10,7 +10,7 @@ In Claude Code invoke `/dev:review` with the PR or range. In Codex select
 `dev:review` from the skill picker and give it the same target.
 Use `dev:respond-comments` to answer reviewers on your own pull request.
 Requirements and design before code are the `design` plugin's, from
-[design-standards](https://github.com/tjentic/design-standards). Claude Code installs it
+[design-standards](https://github.com/tommystandards/design-standards). Claude Code installs it
 with `dev`, which depends on it; in Codex, select it yourself.
 [Install the plugin](docs/install/README.md) · [Review procedure](plugins/dev/skills/tasks/review/SKILL.md)
 
@@ -35,7 +35,7 @@ subject. A project's own instructions and explicit exceptions take precedence.
 | [`dev:review`](plugins/dev/skills/tasks/review/SKILL.md) | Task: reviewing a change with the host's native reviewer and the target's conventions |
 | [`dev:respond-comments`](plugins/dev/skills/tasks/respond-comments/SKILL.md) | Task: drafting replies to reviewers on your own pull request |
 
-GitHub conventions live in [github-standards](https://github.com/tjentic/github-standards):
+GitHub conventions live in [github-standards](https://github.com/tommystandards/github-standards):
 the `github` plugin for `gh`, issues, reviews and comments, and the `github-actions` plugin
 for workflows. Select them beside `dev`.
 
@@ -46,7 +46,7 @@ the agent. Both clients list each convention by its description, and
 ## Layout
 
 This repository follows the
-[publisher layout](https://github.com/tjentic/plugin-template#how-a-publisher-is-laid-out).
+[publisher layout](https://github.com/tommystandards/plugin-template#how-a-publisher-is-laid-out).
 The `dev` plugin lives at `plugins/dev/`. Its rule sets are in
 `skills/conventions/` and its procedures, `review`, `respond-comments` and
 `adopting-conventions`, are in `skills/tasks/`. Both plugin manifests list both folders.
